@@ -147,6 +147,28 @@ table.pt td{border-bottom:1px solid #222;padding:7px 8px;vertical-align:middle}
 .note{font-size:13px;color:#999;margin-top:8px}
 #cert img{width:100%;height:auto;border-radius:6px;box-shadow:0 0 40px rgba(201,162,39,.35)}
 @media (max-width:560px){.qtext{font-size:19px}.opt{font-size:16px}.wface{width:56px;height:56px;font-size:36px}.story{font-size:19px}}
+
+.tfbadge.hard{background:var(--red);color:#fff}
+.hb{font:600 12px Rubik;background:var(--red);color:#fff;border-radius:6px;padding:1px 7px;margin-inline-start:6px}
+.mtab{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.mrow{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;align-items:center;background:#fffaf0;border:2px solid #c9b58c;border-radius:10px;padding:8px 10px}
+.mrow .ml{font:600 16px/1.35 Rubik}
+.msel{font:500 15px Rubik;padding:7px 6px;border-radius:8px;border:1.5px solid #bfa77a;background:#fff;color:var(--ink);width:100%;min-width:0}
+.mfix{grid-column:1/-1;color:var(--green);font:600 14px Rubik}.mfix:empty{display:none}
+.mrow.good{border-color:var(--green);background:#e7f5e4}.mrow.bad{border-color:var(--red);background:#fbe4e1}
+.ord{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.orow{display:flex;align-items:center;gap:8px;background:#fffaf0;border:2px solid #c9b58c;border-radius:10px;padding:8px 10px}
+.orow .on{flex:none;width:26px;height:26px;border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center;font:700 14px Rubik;color:var(--ink2)}
+.orow .ot{flex:1;font:500 16px/1.35 Rubik}
+.ob{flex:none;width:38px;height:34px;border-radius:8px;border:1.5px solid #bfa77a;background:#fff;color:var(--ink);font-size:15px}
+.ob:disabled{opacity:.3}
+.orow.good{border-color:var(--green);background:#e7f5e4}.orow.bad{border-color:var(--red);background:#fbe4e1}
+.olist{margin:6px 0 8px;padding-inline-start:22px}
+.tin{width:100%;font:500 18px/1.5 Rubik;padding:10px 12px;border-radius:10px;border:2px solid #bfa77a;background:#fffaf0;color:var(--ink);margin-top:6px;box-sizing:border-box}
+.twr{font-size:16px;resize:vertical}
+.tin.good{border-color:var(--green);background:#e7f5e4}.tin.bad{border-color:var(--red);background:#fbe4e1}
+.kchk{margin:4px 0 8px}.kchk .y{color:var(--green)}.kchk .n{color:var(--red)}
+.model{background:rgba(255,255,255,.55);border-radius:8px;padding:8px 10px;margin-bottom:8px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -603,6 +625,95 @@ const LPATCH={
 const KEEPC=new Set(["period:1","period:5","period:9","period:13","rules:2","rules:6","rules:15","rules:25","rules:32","rules:36","ravens:1","ravens:12","ravens:17","ravens:26","ravens:33","spens:2","spens:5","spens:8","spens:10","spens:14","spens:28","spens:34","spens:36","randal:3","randal:8","randal:10","randal:12","randal:14","randal:17","randal:28","randal:33","randal:36"]);
 CASES.forEach(c=>c.bank.forEach((it,i)=>{const id=c.k+':'+i,p=LPATCH[id];if(!p||!Array.isArray(it))return;if(p[0]&&!KEEPC.has(id))it[1]=p[0];it[2]=p[1]}));
 
+/* ===== HARD questions & new formats =====
+ t:'mc'    {q,a,w:[3],e}                       harder multiple choice
+ t:'match' {q,items:[[left,right]...],opts?,e}  pick the right match for each line (opts = shared categories)
+ t:'order' {q,items:[in correct order],e}       put in order
+ t:'multi' {q,yes:[...],no:[...],e}             mark ALL that are correct
+ t:'type'  {q,a:[accepted],e}                   type a word
+ t:'write' {q,keys:[{l,k:[...]}],need,model,e}  write an answer – checked by key ideas
+*/
+const B3=['שלושה בני עורב','סר פטריק ספנס','לורד רנדל'];
+const HARD={
+period:[
+ {t:'order',q:'סדרו את הפירמידה החברתית של ימי הביניים – מלמעלה (הכי חזק) למטה:',items:['המלך','האצילים (הלורדים)','האבירים','האיכרים (הצמיתים)'],e:'בראש – המלך. מתחתיו האצילים, שקיבלו ממנו אדמות, ואז האבירים שנלחמו עבורם. בבסיס – רוב העם: האיכרים.'},
+ {t:'match',q:'התאימו כל מושג להסבר שלו:',items:[['טרובדור','זמר נודד'],['צמית','איכר שעובד את אדמת האדון'],['פאודליזם','חלוקת אדמה תמורת נאמנות והגנה'],['קוד האבירות','נאמנות, אומץ וכבוד']],e:'ארבעה מושגים שמסבירים את העולם שבו נולדו הבלדות.'},
+ {t:'multi',q:'סמנו את כל המשפטים הנכונים על ימי הביניים:',yes:['רוב העם לא ידע קרוא וכתוב','אנשים האמינו בסימנים ובאמונות טפלות','החברה הייתה מחולקת למעמדות'],no:['כל ילד למד בבית ספר','הבלדות הודפסו בספרים ונמכרו בשוק','את המלך בחרו בבחירות'],e:'בגלל שרוב העם לא ידע לקרוא – הבלדות עברו בעל פה, בשירה.'},
+ {t:'type',q:'השלימו: הבלדות התפתחו באירופה בתקופה שנקראת "ימי ה______".',a:['ביניים','הביניים'],e:'ימי הביניים – בערך מהמאה ה־5 עד המאה ה־15.'},
+ {t:'mc',q:'איזה פרט ב"סר פטריק ספנס" מבטא את האמונה של אנשי ימי הביניים בסימנים?',a:'המלח רואה את מולד הירח, ובחיקו את הירח הישן',w:['רק הכובעים של האצילים צפים על המים','הגבירות מחכות עם מניפות ומסרקות','המלך חותם על הצו בחותם שלו'],e:'הירח נחשב לסימן שמבשר סערה – אמונה טפלה של ימי הביניים.'},
+ {t:'mc',q:'איזה ערך של ימי הביניים מתבטא בהתנהגות הכלבים והנץ ב"שלושה בני עורב"?',a:'נאמנות לאדון',w:['אמונה בסימנים ובאותות','ציות לצו המלך גם במחיר החיים','אהבת הציד כבילוי של אצילים'],e:'הם שומרים על אדונם גם אחרי מותו – נאמנות, כמו שדרש קוד האבירות. שימו לב: הציד מופיע ברקע, אבל הערך הוא הנאמנות.'},
+ {t:'write',q:'הסבירו במשפט או שניים: מדוע לכל בלדה יש כמה גרסאות שונות?',keys:[{l:'עברו בעל פה / בשירה',k:['בעל פה','בעלפה','מפה לאוזן','שרו','שירה','זמר','טרובדור']},{l:'ממקום למקום / מדור לדור',k:['מקום','דור','דורות','מאנשים','לאנשים']},{l:'ובדרך השתנו',k:['השתנ','שינו','שינוי','שונות','גרס','אחרת']}],need:2,model:'כי הבלדות עברו בעל פה (בשירה של זמרים נודדים) ממקום למקום ומדור לדור, ובכל פעם שינו בהן משהו – כך נוצרו גרסאות שונות.',e:'שלושת הרעיונות: בעל פה ← ממקום למקום ומדור לדור ← השתנו.'},
+],
+rules:[
+ {t:'match',q:'התאימו כל מאפיין להגדרה שלו:',items:[['סיפור המעשה','הבלדה מתמקדת בסיפור אחד'],['היסוד הדיאלוגי','מונולוג או דיאלוג'],['נושאי הבלדה','מאורע בלתי רגיל'],['גיבורי הבלדה','מהמעמד הגבוה או האצולה']],e:'ארבעת המאפיינים הראשונים מתוך השמונה.'},
+ {t:'match',q:'התאימו כל מאפיין להגדרה שלו:',items:[['גיבור טרגי','משבר, החלטה קשה וסוף טרגי'],['האווירה','קודרת ומלאה ברגשות עזים'],['המבנה','שורות קצרות, חרוזים וחזרות'],['פערי מידע','פרטים חסרים – מתח ומסתורין']],e:'ארבעת המאפיינים האחרונים מתוך השמונה.'},
+ {t:'type',q:'השלימו: דמות שנמצאת בשעת משבר בחייה וסופה טרגי נקראת "גיבור ______".',a:['טרגי','טראגי'],e:'גיבור טרגי – משבר, החלטה קשה, סוף טרגי.'},
+ {t:'type',q:'השלימו: שיחה של דמות אחת עם עצמה (שיחת יחיד) נקראת ______.',a:['מונולוג','מונולוג פנימי'],e:'מונו = אחד. דו־שיח = דיאלוג.'},
+ {t:'type',q:'השלימו: הזמרים הנודדים שהעבירו את הבלדות נקראו ______.',a:['טרובדורים','טרובדור','טרובאדורים'],e:'טרובדורים = זמרים נודדים.'},
+ {t:'type',q:'השלימו: תפקידם של פערי המידע הוא להוסיף ______ ומסתורין.',a:['מתח'],e:'פערי מידע → מתח ומסתורין.'},
+ {t:'order',q:'סדרו את שלבי התשובה לשאלה "כתבו כיצד בא לידי ביטוי המאפיין בבלדה":',items:['שם המאפיין','ההגדרה של המאפיין','"בבלדה שלפנינו..."','דוגמה מהבלדה שמוכיחה את זה'],e:'שם ← הגדרה ← "בבלדה שלפנינו" ← דוגמה. כך כתוב בכל התשובות במחברת.'},
+ {t:'multi',q:'סמנו את כל המאפיינים של הבלדה (לפי מה שלמדנו):',yes:['גיבור טרגי','פערי מידע','אווירה קודרת','מבנה של שיר'],no:['סוף שמח ומפתיע','מוסר השכל בסוף','תיאור מפורט של כל דמות'],e:'שמונת המאפיינים: סיפור המעשה, היסוד הדיאלוגי, נושאי הבלדה, גיבורי הבלדה, גיבור טרגי, אווירה, מבנה, פערי מידע.'},
+ {t:'mc',q:'איזה מהבאים אינו מאפיין של בלדה?',a:'בסוף הבלדה מוסבר לקורא כל מה שקרה',w:['הגיבורים הם לרוב מהמעמד הגבוה','העלילה מתפתחת דרך שיחה של הדמויות','הבלדה מתמקדת בסיפור אחד'],e:'להפך – בבלדה יש פערי מידע, והקורא משלים בעצמו.'},
+ {t:'mc',q:'"בבלדה שלפנינו הגיבור הוא לורד – תואר אצולה." לאיזה מאפיין שייך המשפט?',a:'גיבורי הבלדה',w:['גיבור טרגי','נושאי הבלדה','סיפור המעשה'],e:'"גיבורי הבלדה" = המעמד של הגיבורים. "גיבור טרגי" = המשבר והסוף הטרגי – זה מאפיין אחר!'},
+ {t:'mc',q:'"האם שואלת, הבן עונה, ובכל תשובה מתגלה עוד רמז." לאיזה מאפיין שייך המשפט?',a:'היסוד הדיאלוגי',w:['פערי מידע','המבנה','נושאי הבלדה'],e:'העלילה מתפתחת דרך שיחה – זה היסוד הדיאלוגי.'},
+ {t:'mc',q:'מה ההבדל בין המאפיין "גיבורי הבלדה" למאפיין "גיבור טרגי"?',a:'הראשון עוסק במעמד של הגיבורים; השני – במשבר ובסוף הטרגי',w:['אין הבדל – אלה שני שמות לאותו מאפיין','הראשון עוסק בגיבורים הטובים; השני – בגיבורים הרעים','הראשון עוסק בבלדות שמחות; השני – בבלדות עצובות'],e:'חשוב לא לבלבל ביניהם במבחן!'},
+ {t:'write',q:'מהי בלדה? כתבו הגדרה במשפט אחד או שניים.',keys:[{l:'שיר',k:['שיר']},{l:'שמספר סיפור',k:['סיפור','עלילה','מספר']},{l:'ימי הביניים / אירופה',k:['ביניים','אירופה']}],need:2,model:'בלדה היא סוגה ספרותית שמשלבת שיר עם סיפור: המבנה שלה הוא של שיר, אבל היא מספרת סיפור. הבלדות התפתחו באירופה בימי הביניים.',e:'שיר + סיפור – זו ההגדרה.'},
+ {t:'write',q:'מהו "גיבור טרגי"? הסבירו.',keys:[{l:'שעת משבר',k:['משבר']},{l:'החלטה קשה',k:['החלט','בחיר','לבחור','דילמה']},{l:'סוף טרגי',k:['טרגי','מוות',' מת ','מתה','מתו','נהרג','סוף עצוב']}],need:2,model:'גיבור טרגי הוא דמות שנמצאת בשעת משבר בחייה, צריכה לקבל החלטה קשה – וסופה טרגי.',e:'משבר ← החלטה קשה ← סוף טרגי.'},
+ {t:'write',q:'מהם פערי מידע, ומה תפקידם בבלדה?',keys:[{l:'חסרים פרטים / שאלות בלי תשובה',k:['חסר','אין תשובה','בלי תשובה','ללא תשובה','לא מסופר','לא ידוע']},{l:'הקורא משלים בדמיון',k:['משלים','דמיון']},{l:'תפקיד: מתח ומסתורין',k:['מתח','מסתורין']}],need:2,model:'בבלדה חסרים פרטים ותיאורים רבים ויש שאלות שאין עליהן תשובה – הקורא משלים אותם בדמיונו. תפקידם: להוסיף מתח ומסתורין.',e:'חסר ← הקורא משלים ← מתח ומסתורין.'},
+],
+ravens:[
+ {t:'order',q:'סדרו את האירועים ב"שלושה בני עורב" לפי הסדר:',items:['העורבים מחפשים מה לאכול','מתגלה אביר הרוג בשדה','הכלבים והנץ שומרים על הגופה','מגיעה עלמה בהיריון','העלמה נושאת את האביר וקוברת אותו','בערב העלמה עצמה מתה'],e:'בית 1–2 עורבים, 3 האביר, 4–5 כלבים ונץ, 6 העלמה, 7–9 הקבורה והמוות.'},
+ {t:'match',q:'התאימו כל ביטוי לפירוש שלו:',items:[['איה','איפה'],['ערש עפר','קבר'],['ימיה מלאו','בהיריון מתקדם'],['להניס','לגרש'],['רובצים','שוכבים']],e:'פירושי המילים מהמחברת.'},
+ {t:'match',q:'מה כל אחד עושה בבלדה?',items:[['העורבים','מחפשים ארוחה'],['כלבי הציד','שוכבים ליד הגופה ושומרים'],['הנץ','מגרש עופות טורפים'],['העלמה','נושאת את האביר לקבורה']],e:'כולם – חוץ מהעורבים – נאמנים לאביר.'},
+ {t:'multi',q:'סמנו את כל מי שנאמנים לאביר אחרי מותו:',yes:['כלבי הציד','הנץ','העלמה'],no:['העורבים','המלך','אמו של האביר'],e:'הכלבים, הנץ והעלמה – נאמנות עד המוות.'},
+ {t:'type',q:'השלימו: הגיבורה הטרגית ב"שלושה בני עורב" היא ה______.',a:['עלמה','נערה','יעלה','איילה','עלמה יעלה'],e:'העלמה (הנערה) – היא בוחרת לסכן את עצמה, קוברת את האביר ומתה.'},
+ {t:'type',q:'השלימו: "ערש עפר" פירושו ______.',a:['קבר','קבורה'],e:'ערש = מיטה. ערש עפר = מיטה באדמה = קבר.'},
+ {t:'mc',q:'מדוע הבלדה נפתחת דווקא בעורבים, ולא באביר?',a:'כדי ליצור מתח: קודם שומעים מי מחכה לגופה, ורק אחר כך מגלים את האביר',w:['כי העורבים הם הגיבורים הטרגיים של הבלדה','כי העורבים הרגו את האביר, והבלדה מספרת עליהם','כי בבלדות תמיד מתחילים בבעלי חיים'],e:'העורבים מבשרי רע – הם בונים מתח ואווירה קודרת לפני שמבינים מה קרה.'},
+ {t:'mc',q:'מהו הניגוד המרכזי ב"שלושה בני עורב"?',a:'העורבים רוצים לאכול את הגופה – והכלבים, הנץ והעלמה שומרים עליה',w:['העלמה רוצה לקבור את האביר – והכלבים מנסים לעצור אותה','האביר רוצה לחיות – והעורבים מנסים להרוג אותו','הנץ רוצה לעזור לעורבים – והכלבים מגרשים אותו'],e:'ניגוד בין "אוכלי הפגרים" לבין הנאמנים.'},
+ {t:'mc',q:'איזה משפט מתאר נכון את סוף הבלדה?',a:'העלמה מתה באותו ערב, והבלדה לא מסבירה למה – זה פער מידע',w:['העלמה מתה כי העורבים תקפו אותה כשקברה את האביר','העלמה מתה כי היא זו שהרגה את האביר והתחרטה','העלמה לא מתה – היא חוזרת ליער עם הכלבים והנץ'],e:'למה היא מתה? הבלדה לא אומרת – הקורא משלים (אולי מצער, אולי מהמאמץ בהיריון).'},
+ {t:'write',q:'כתבו כיצד בא לידי ביטוי המאפיין "גיבור טרגי" ב"שלושה בני עורב".',keys:[{l:'מי: העלמה / הנערה',k:['עלמה','נערה','יעלה','איילה']},{l:'המשבר / ההחלטה',k:['משבר','החלט','בחר','לבחור','גורל','דילמה','לסכן','מסכנת']},{l:'קוברת את האביר',k:['קבר','קבורה','קוברת']},{l:'סוף טרגי – מתה',k:['מתה','מת ','מוות','מותה']}],need:3,model:'גיבור טרגי – דמות בשעת משבר שסופה טרגי. בבלדה שלפנינו הגיבורה הטרגית היא העלמה: עליה להחליט אם להשאיר את גופת האביר בשדה לעורבים, או לסכן את עצמה ולקחת אותו לקבורה. מתוך אהבה היא נושאת אותו על גבה וקוברת אותו – ובערב היא עצמה מתה.',e:'שם המאפיין ← הגדרה ← "בבלדה שלפנינו" ← דוגמה.'},
+ {t:'write',q:'ציינו שני פערי מידע ב"שלושה בני עורב".',keys:[{l:'מי הרג את האביר / למה',k:['הרג','נהרג','רצח','רוצח']},{l:'מה הקשר בין העלמה לאביר',k:['קשר','אהוב','מי היא','מיהי']},{l:'למה העלמה מתה',k:['מתה','מותה','מוות']}],need:2,model:'מי הרג את האביר ולמה? מה הקשר האמיתי בין העלמה לאביר? למה העלמה מתה?',e:'כל אחת מהשאלות האלה היא פער מידע.'},
+],
+spens:[
+ {t:'order',q:'סדרו את האירועים ב"סר פטריק ספנס":',items:['המלך מחפש רב חובל אמיץ','אביר זקן ממליץ על סר פטריק','סר פטריק קורא את הצו – צוחק ואז בוכה','המלחים מתחננים לא להפליג','סערה – הספינה טובעת','הגבירות מחכות לשווא'],e:'בתים 1–2, 3, 4, 5–6, 7, 8–9 (ובבית 10 – הם שוכבים בקרקעית הים ליד אברדין).'},
+ {t:'match',q:'התאימו כל שיחה בבלדה לבתים שבהם היא מופיעה:',items:[['דיאלוג: המלך ויועציו','בתים 1–2'],['מונולוג: סר פטריק לעצמו','בית 4'],['דיאלוג: סר פטריק והמלחים','בתים 5–6']],e:'שני דיאלוגים ומונולוג אחד – כמו במחברת.'},
+ {t:'match',q:'התאימו כל פרט למה שהוא רומז:',items:[['יין "אדום כדם"','דם ומוות'],['מולד הירח והירח הישן בחיקו','סערה מתקרבת'],['כובעים צפים על המים','הספינה טבעה'],['"ולרגליו שרי סקוטיה"','גם במותו הוא המנהיג']],e:'בבלדה הרבה דברים נאמרים ברמז ולא ישירות.'},
+ {t:'multi',q:'סמנו את כל השאלות שהן פערי מידע ב"סר פטריק ספנס":',yes:['מה היה כתוב בצו המלך?','האם באמת הייתה מזימה, ומי עומד מאחוריה?','למה המלך צריך רב חובל דווקא עכשיו?'],no:['מי המליץ למלך על סר פטריק?','מה ראה המלח בשמיים?','ליד איזו עיר טבעה הספינה?'],e:'השאלות שלא סומנו – התשובה עליהן כתובה בבלדה (האביר הזקן; מולד הירח; אברדין).'},
+ {t:'type',q:'השלימו: הספינה של סר פטריק טבעה ליד העיר ______.',a:['אברדין','אבירדין','אברדיין'],e:'"פרסאות חמשים מן העיר אברדין".'},
+ {t:'type',q:'השלימו: "רב חובל" הוא ______ הספינה.',a:['מפקד','קברניט','מנהיג','ראש'],e:'רב חובל = מפקד הספינה.'},
+ {t:'mc',q:'מדוע סר פטריק מפליג, למרות שהוא מבין שזו סכנה?',a:'כי צו המלך הוא חוק – מי שמסרב דינו מוות – ומתוך נאמנות למלך',w:['כי המלחים שכנעו אותו שהים רגוע בעונה הזאת','כי הוא לא הבין את הצו, ורק צחק כשקרא אותו','כי האביר הזקן הבטיח לו שיחזור בשלום'],e:'משבר: נאמנות למלך מול שמירה על החיים. הוא בוחר בנאמנות.'},
+ {t:'mc',q:'מה מעצים תיאור הגבירות עם המניפות ומסרקות הזהב?',a:'את העצב: הן יפות ומחכות – ואנחנו כבר יודעים שאף אחד לא יחזור',w:['את השמחה: הספינה עומדת לחזור והן מתכוננות לחגיגה','את העושר של המלך, שקנה להן מתנות מהזהב של הספינה','את הכעס שלהן על סר פטריק, שלקח את הבעלים שלהן לים'],e:'הניגוד בין היופי וההמתנה לבין המוות בים מעצים את העצב (כמו בשיעורי הבית: "זה הפך את הסיפור ליותר עצוב").'},
+ {t:'mc',q:'מה היה קורה, כנראה, אם סר פטריק היה מסרב לצו?',a:'כנראה היה מוצא להורג – דינו של מי שמפר צו מלך הוא מוות',w:['המלך היה שולח אותו לים בחודש אחר, רגוע יותר','לא היה קורה כלום – המלך רק ביקש בקשה','הוא היה מקבל את מקומו של האביר הזקן ליד המלך'],e:'לכן זה משבר אמיתי: גם סירוב וגם הפלגה – מסוכנים.'},
+ {t:'write',q:'כתבו כיצד בא לידי ביטוי המאפיין "גיבור טרגי" ב"סר פטריק ספנס".',keys:[{l:'מי: סר פטריק',k:['פטריק']},{l:'נאמנות למלך / הצו',k:['נאמנ','מלך','צו']},{l:'מול שמירה על החיים',k:['חיים','חייו','מלחים','סכנה','מסוכן']},{l:'סוף טרגי – טבעו ומתו',k:['טבע','מתו',' מת ','מתים','מוות','סערה','סופה']}],need:3,model:'גיבור טרגי – דמות בשעת משבר שסופה טרגי. בבלדה שלפנינו הגיבור הטרגי הוא סר פטריק ספנס: עליו להחליט בין נאמנות למלך – לקיים את הצו ולהפליג למרות הסכנה – לבין שמירה על חייו וחיי המלחים. הוא בוחר לקיים את הצו, הספינה נקלעת לסערה וטובעת, והוא והמלחים מתים.',e:'שם המאפיין ← הגדרה ← "בבלדה שלפנינו" ← דוגמה.'},
+ {t:'write',q:'הסבירו: מדוע סר פטריק צוחק בשורה הראשונה של הצו, ובוכה בשורה האחרונה?',keys:[{l:'בהתחלה – כבוד / חושב שזו בדיחה',k:['צחק','צוחק','כבוד','גאה','בדיחה','בהתחלה','ראשונה']},{l:'בסוף – מבין את הפקודה',k:['הבין','מבין','אחרונה','בסוף']},{l:'שולחים אותו לסכנה / למוות',k:['מוות','ימות','סכנה','מסוכן','סערה','חורף','עונה','חודש']}],need:2,model:'בתחילת הצו הוא שמח (אולי מהכבוד שהמלך בחר בו, או שחשב שזו בדיחה). בסוף הוא מבין שהמלך שולח אותו להפליג בעונה מסוכנת – כלומר אל מותו – ולכן בוכה. מה בדיוק היה כתוב – זה פער מידע.',e:'מצחוק לבכי – הבנה הדרגתית של הסכנה.'},
+],
+randal:[
+ {t:'order',q:'סדרו את שאלות האם ב"לורד רנדל" לפי סדר הבתים:',items:['איפה היית?','עם מי אכלת?','מה אכלת?','איפה כלבי הציד שלך?','"נראה שהורעלת"'],e:'בית 1 עד בית 5 – כל שאלה מקרבת אל האמת.'},
+ {t:'match',q:'התאימו כל רמז למה שהוא מגלה:',items:[['עייף ורוצה לשכב מיד','הוא חולה מאוד'],['ארוחה עם "חמדת לבו"','מי הכינה את האוכל'],['צלי צלופחים','נחש – בגידה'],['הכלבים מתו','האוכל היה מורעל']],e:'הרמזים מצטברים – כמו בחקירה.'},
+ {t:'multi',q:'סמנו את כל השאלות שהן פערי מידע ב"לורד רנדל":',yes:['מי הרעיל את לורד רנדל?','למה הרעילו אותו?','מה קרה לאהובתו?','האם ההרעלה הייתה בכוונה או בטעות?'],no:['מה לורד רנדל אכל?','מה קרה לכלבים שלו?'],e:'מה אכל ומה קרה לכלבים – כתוב בבלדה. השאר – פערים.'},
+ {t:'type',q:'השלימו: לורד רנדל אכל צלי של ______.',a:['צלופחים','צלופח'],e:'צלופחים – דגים שדומים לנחשים.'},
+ {t:'type',q:'השלימו: "לורד" הוא תואר ______.',a:['אצולה','אצילות','אציל','אצולה בריטי'],e:'"לורד" = תואר אצולה → המאפיין "גיבורי הבלדה".'},
+ {t:'mc',q:'מדוע הבלדה בנויה רק משאלות ותשובות, בלי מספר?',a:'כדי שהאמת תתגלה לאט, כמו בחקירה, והמתח יגדל עד הבית האחרון',w:['כי המשורר לא ידע לכתוב תיאורים של טבע','כדי שהקורא יידע כבר מהבית הראשון שהוא הורעל','כי האם היא המספרת, והיא מסבירה לנו מה קרה'],e:'דיאלוג + חזרה עם שינוי = מתח.'},
+ {t:'mc',q:'באיזה בית האם אומרת לראשונה שבנה הורעל?',a:'בבית החמישי',w:['בבית השני – כשהוא מספר שאכל עם אהובתו','בבית הרביעי – כשהוא מספר שהכלבים מתו','בבית הראשון – כשהוא אומר שהוא עייף'],e:'רק בבית האחרון – אחרי שכל הרמזים הצטברו.'},
+ {t:'mc',q:'מדוע לורד רנדל מבקש שוב ושוב להכין לו מקום לשכב?',a:'כי הרעל כבר פועל בגופו – הוא חולה וגוסס, לא רק עייף מהציד',w:['כי הוא עייף מהציד הארוך ורוצה לנוח לפני הארוחה','כי הוא מתבייש לספר לאמו שהוא אוהב נערה','כי הוא רוצה לברוח מהשאלות של אמו ולא לענות'],e:'בהתחלה זה נשמע כמו עייפות – ובבית האחרון מתברר: "דוה לבי".'},
+ {t:'write',q:'מנו שלושה רמזים לכך שלורד רנדל הורעל.',keys:[{l:'עייף ורוצה לשכב',k:['עייף','לשכב','משכב','מיטה']},{l:'אכל אצל אהובתו',k:['אהוב','חמדת']},{l:'צלופחים / נחש',k:['צלופח','נחש']},{l:'הכלבים מתו',k:['כלב']},{l:'"דוה לבי" – הפזמון משתנה',k:['דוה','לבי','פזמון','חולה']}],need:3,model:'(1) הוא עייף מאוד ומבקש לשכב מיד; (2) הוא אכל ארוחה שהכינה אהובתו; (3) הארוחה הייתה צלופחים – דומים לנחש; (4) הכלבים שאכלו מהשאריות מתו; (5) בסוף הפזמון משתנה: "דוה לבי, נפשי חולה".',e:'כל שלושה מהחמישה מספיקים.'},
+ {t:'write',q:'כתבו כיצד בא לידי ביטוי "היסוד הדיאלוגי" ב"לורד רנדל".',keys:[{l:'דיאלוג / שיחה',k:['דיאלוג','שיחה','דו שיח','דו-שיח','מדברים']},{l:'בין לורד רנדל לאמו',k:[' אם ',' האם ',' לאם ','אמו','אמא','אימו']},{l:'היא שואלת – הוא עונה',k:['שואל','שאלה','שאלות']},{l:'בכל תשובה רמז',k:['רמז','עונה','תשובה','תשובות','מגלה']}],need:3,model:'היסוד הדיאלוגי – הבלדה מתפתחת באמצעות מונולוג או דיאלוג. בבלדה שלפנינו העלילה מתפתחת דרך דיאלוג בין לורד רנדל לאמו: היא שואלת אותו שאלות, הוא עונה, ובכל תשובה יש רמז – עד שבסוף מתגלה שהורעל.',e:'שם ← הגדרה ← "בבלדה שלפנינו" ← דוגמה.'},
+ {t:'write',q:'מה ההחלטה הקשה של לורד רנדל, ומה הוא בוחר?',keys:[{l:'לספר ישירות',k:['ישיר','בגלוי','במפורש']},{l:'או ברמזים',k:['רמז']},{l:'בוחר ברמזים מתוך רגישות לאמו',k:['רגיש','לפגוע','להבהיל','להפחיד','לצער','אמו','אמא']}],need:2,model:'הוא צריך להחליט אם לספר לאמו ישירות שהורעל, או לספר לה ברמזים. הוא בוחר לספר ברמזים – מתוך רגישות לאמו, כדי לא לפגוע בה בבת אחת.',e:'זה המשבר שהופך אותו לגיבור טרגי.'},
+],
+final:[
+ {t:'match',q:'לאיזו בלדה שייך כל פרט?',opts:B3,items:[['דיאלוג בין אם לבנה','לורד רנדל'],['דיאלוג בין עורבים','שלושה בני עורב'],['שני דיאלוגים ומונולוג','סר פטריק ספנס'],['כלבי ציד שמתו מהשאריות','לורד רנדל'],['כלבי ציד ששומרים על גופה','שלושה בני עורב'],['סימן בשמיים שמבשר סערה','סר פטריק ספנס']],e:'שימו לב לכלבים – הם מופיעים בשתי בלדות, אבל בתפקיד שונה לגמרי!'},
+ {t:'match',q:'מה הדילמה של כל גיבור טרגי?',items:[['העלמה','לקבור את האביר או לשמור על עצמה'],['סר פטריק','נאמנות למלך או שמירה על החיים'],['לורד רנדל','לספר לאמו ישירות או ברמזים']],e:'בכל בלדה – משבר, החלטה, סוף טרגי.'},
+ {t:'match',q:'מה פער המידע המרכזי בכל בלדה?',items:[['שלושה בני עורב','מי הרג את האביר?'],['סר פטריק ספנס','מה היה כתוב בצו?'],['לורד רנדל','למה הרעילו אותו?']],e:'ויש עוד פערים בכל אחת – ראו "חומר למבחן".'},
+ {t:'multi',q:'באילו בלדות הגיבור או הגיבורה מתים בסוף?',yes:['שלושה בני עורב','סר פטריק ספנס','לורד רנדל'],no:[],e:'בכל השלוש – סוף טרגי.'},
+ {t:'multi',q:'באילו בלדות העלילה מתפתחת דרך דיאלוג?',yes:['שלושה בני עורב','סר פטריק ספנס','לורד רנדל'],no:[],e:'בכולן! עורבים ביניהם; המלך–יועציו וסר פטריק–המלחים; האם והבן.'},
+ {t:'mc',q:'מה משותף לשלוש הבלדות?',a:'בכולן יש גיבור במשבר וסוף טרגי',w:['בכולן יש מונולוג פנימי של הגיבור','בכולן בעלי חיים מדברים','בכולן מסופר בסוף מי אשם במוות'],e:'גיבור טרגי – בכל השלוש.'},
+ {t:'mc',q:'באיזו בלדה מופיעים גם דיאלוג וגם מונולוג?',a:'סר פטריק ספנס',w:['לורד רנדל','שלושה בני עורב','בכל השלוש באותה מידה'],e:'סר פטריק מדבר עם עצמו בבית 4 – זה המונולוג.'},
+ {t:'mc',q:'במה שונה תפקיד הכלבים ב"לורד רנדל" מתפקידם ב"שלושה בני עורב"?',a:'ב"לורד רנדל" מותם הוא רמז לרעל; ב"שלושה בני עורב" הם סמל לנאמנות',w:['בשתיהן הם סמל לנאמנות לאדון','ב"לורד רנדל" הם שומרים על הגופה; ב"שלושה בני עורב" הם מתים','ב"לורד רנדל" הם מדברים; ב"שלושה בני עורב" הם שותקים'],e:'אותו פרט – תפקיד שונה לגמרי.'},
+ {t:'write',q:'בחרו בלדה אחת, וכתבו כיצד בא בה לידי ביטוי המאפיין "פערי מידע".',keys:[{l:'הגדרה: חסרים פרטים / שאלות בלי תשובה',k:['חסר','אין תשובה','בלי תשובה','ללא תשובה','לא מסופר','לא ידוע']},{l:'תפקיד: מתח ומסתורין',k:['מתח','מסתורין']},{l:'"בבלדה שלפנינו"',k:['בבלדה','שלפנינו']},{l:'דוגמה לשאלה פתוחה',k:['מי הרג','מי הרעיל','למה','מדוע','צו','מזימה','קשר']}],need:3,model:'פערי מידע – בבלדה חסרים פרטים ויש שאלות בלי תשובה; תפקידם להוסיף מתח ומסתורין. בבלדה "לורד רנדל" יש שאלות ללא תשובה: מי הרעיל אותו? למה? האם בכוונה או בטעות? מה קרה לאהובתו?',e:'אותו מבנה תשובה בכל בלדה.'},
+],
+};
+CASES.forEach(c=>{if(HARD[c.k])c.bank.push(...HARD[c.k]);c.need=c.final?10:8});
+
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -680,8 +791,12 @@ function setSound(on){save.sound=on;persist();if(master)master.gain.value=on?1:0
 
 /* ================= questions ================= */
 function mkQ(k,item,idx){const id=k+':'+idx;
-  if(item.tf)return{id,k,tf:true,q:item.q,opts:['נכון','לא נכון'],ans:item.a?0:1,e:item.e};
-  const opts=shuffle([item[1],...item[2]]);return{id,k,q:item[0],opts,ans:opts.indexOf(item[1]),e:item[3]}}
+  if(item.t){const q={id,k,t:item.t,hard:true,q:item.q,e:item.e,raw:item};
+    if(item.t==='mc'){const opts=shuffle([item.a,...item.w]);Object.assign(q,{t:null,opts,ans:opts.indexOf(item.a),ansText:item.a})}
+    else q.ansText=item.t==='match'?item.items.map(([l,r])=>l+' ← '+r).join(' · '):item.t==='order'?item.items.join(' ← '):item.t==='multi'?item.yes.join(' · '):item.t==='type'?item.a[0]:item.model;
+    return q}
+  if(item.tf)return{id,k,tf:true,q:item.q,opts:['נכון','לא נכון'],ans:item.a?0:1,ansText:item.a?'נכון':'לא נכון',e:item.e};
+  const opts=shuffle([item[1],...item[2]]);return{id,k,q:item[0],opts,ans:opts.indexOf(item[1]),ansText:item[1],e:item[3]}}
 function allQ(k){return CK[k].bank.map((it,i)=>mkQ(k,it,i))}
 function qById(id){const [k,i]=id.split(':');const it=CK[k]&&CK[k].bank[+i];return it?mkQ(k,it,+i):null}
 
@@ -689,7 +804,7 @@ function qById(id){const [k,i]=id.split(':');const it=CK[k]&&CK[k].bank[+i];retu
 const view=$('#view');
 let keyHandler=null;
 addEventListener('keydown',e=>{if($('#parent').classList.contains('on')){if(e.key==='Escape')closeParent();return}if($('#ov').classList.contains('on')){if(e.key==='Escape')closeOv();return}
-  if(document.activeElement&&document.activeElement.tagName==='INPUT')return;if(keyHandler)keyHandler(e)});
+  if(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;if(keyHandler)keyHandler(e)});
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2000)}
 function renderTop(){$('#top').innerHTML=`<span class="t">🕯️ מי הרעיל את לורד רנדל?</span>${save.name?'<button class="ib" id="tbBoard">🗂️ לוח</button><button class="ib" id="tbNb">📓 פנקס</button>':''}<button class="ib" id="tbStudy">📚 חומר</button><button class="ib" id="tbSnd">${save.sound?'🔊':'🔇'}</button>`;
   $('#tbSnd').onclick=()=>{audioInit();setSound(!save.sound)};if($('#tbBoard'))$('#tbBoard').onclick=()=>{SFX.page();goBoard()};if($('#tbNb'))$('#tbNb').onclick=()=>openNotebook();$('#tbStudy').onclick=()=>openStudy()}
@@ -736,35 +851,82 @@ addEventListener('resize',()=>{if($('#strings'))drawStrings()});
 /* ================= case ================= */
 let C=null;
 function startCase(k){const cs=CK[k];
-  let pool=cs.final?shuffle(MAIN.flatMap(c=>allQ(c.k))).slice(0,40):shuffle(allQ(k));
+  let pool=mkPool(k);
   C={k,cs,queue:pool,evidence:0,candles:3,lost:0,cluesDone:false,start:Date.now(),c:0,w:0};
   playSong('case');
   setView(`<div class="casehead"><span class="ci">${cs.icon}</span><div><h2>${esc(cs.final?cs.name:'תיק: '+cs.name)}</h2><div class="cs">${esc(cs.sub)}</div></div></div><div class="paper"><p class="serif" style="font-size:20px;margin:0 0 12px">${esc(cs.intro)}</p><p style="margin:0;color:var(--ink2)">צריך לאסוף <b>${cs.need} ראיות</b> (תשובות נכונות) כדי לסגור את התיק. כל טעות מכבה נר – יש <b>3 נרות</b>.${cs.clues?' באמצע החקירה מחכה <b>לוח הרמזים</b>.':''}</p><div style="margin-top:14px"><button class="btn" id="go">לפתוח את התיק</button> <button class="btn ghost" id="back" style="color:var(--ink);border-color:#bfa77a">חזרה ללוח</button></div></div>`);
   $('#go').onclick=()=>{SFX.page();nextQ()};$('#back').onclick=goBoard;keyHandler=e=>{if(e.key==='Enter')$('#go').click()};
 }
+function mkPool(k){const cs=CK[k];const src=cs.final?[...MAIN.flatMap(c=>allQ(c.k)),...allQ('final'),...allQ('final')]:allQ(k);
+  const h=shuffle(src.filter(q=>q.hard)),e=shuffle(src.filter(q=>!q.hard));const out=[];const seen=new Set();
+  while(h.length||e.length){[e.shift(),h.shift()].forEach(q=>{if(q&&!seen.has(q.id)){seen.add(q.id);out.push(q)}})}
+  return cs.final?out.slice(0,50):out}
 function meters(){return `<div class="meters"><span>ראיות: <span class="ev">${Array.from({length:C.cs.need},(_,i)=>`<i class="${i<C.evidence?'on':''}"></i>`).join('')}</span></span><span class="candles">נרות: ${[0,1,2].map(i=>`<span class="${i>=C.candles?'out':''}">🕯️</span>`).join('')}</span></div>`}
 function head(){const cs=C.cs;return `<div class="casehead"><span class="ci">${cs.icon}</span><div><h2>${esc(cs.final?cs.name:'תיק: '+cs.name)}</h2><div class="cs">${esc(cs.sub)}</div></div></div>${meters()}`}
 function nextQ(){
   if(C.evidence>=C.cs.need)return caseClosed();
   if(C.candles<=0)return caseFailed();
   if(C.cs.clues&&!C.cluesDone&&C.evidence>=3)return clueRound();
-  if(!C.queue.length)C.queue=C.cs.final?shuffle(MAIN.flatMap(c=>allQ(c.k))).slice(0,40):shuffle(allQ(C.k));
+  if(!C.queue.length)C.queue=mkPool(C.k);
   const q=C.queue.shift();const w=pick(C.cs.final?(CK[q.k]||C.cs).witnesses:C.cs.witnesses);const t0=Date.now();
+  if(q.t)return special(q,w,t0);
   setView(`${head()}<div class="paper" id="qcard"><div class="witness"><div class="wface">${w[0]}</div><div class="wbody"><div class="wname">${esc(w[1])}${C.cs.final?` <span style="color:var(--ink2);font-weight:500">(${esc(CK[q.k].name)})</span>`:''}</div>${q.tf?'<span class="tfbadge">נכון או לא נכון?</span>':''}<div class="qtext">${esc(q.q)}</div></div></div>
     <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="fb" id="fb"></div></div>`);
   let answered=false;
   const answer=i=>{if(answered)return;answered=true;const ok=i===q.ans;const els=$$('.opt');els.forEach(b=>b.disabled=true);els[q.ans].classList.add('good');if(!ok)els[i].classList.add('bad');
-    recAnswer({t:Date.now(),k:q.k,fin:C.cs.final||undefined,q:q.q,a:q.opts[i],c:q.opts[q.ans],ok,ms:Date.now()-t0});
-    (save.nb[q.k]=save.nb[q.k]||[]);if(!save.nb[q.k].includes(q.id))save.nb[q.k].push(q.id);persist();
-    const fb=$('#fb');
-    if(ok){C.evidence++;C.c++;SFX.ok();fb.className='fb ok on';fb.innerHTML=`<b class="h">✔ ראיה נאספה!</b>${esc(q.e)}<div class="row"><button class="btn" id="nx">המשך ←</button></div>`}
-    else{C.candles--;C.lost++;C.w++;SFX.bad();setTimeout(SFX.candle,300);$('#qcard').classList.add('shake');C.queue.splice(Math.min(2,C.queue.length),0,{...q,opts:q.opts});
-      fb.className='fb no on';fb.innerHTML=`<b class="h">✘ לא בדיוק – נר כבה 🕯️</b>התשובה הנכונה: <b>${esc(q.opts[q.ans])}</b><br>${esc(q.e)}<div class="row"><button class="btn" id="nx">המשך ←</button></div>`}
-    $('.meters').outerHTML=meters();$('#nx').onclick=()=>{SFX.page();nextQ()};$('#nx').focus({preventScroll:true});
-    fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+    settle(q,ok,q.opts[i],t0,`התשובה הנכונה: <b>${esc(q.opts[q.ans])}</b><br>`);
   };
   $$('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
   keyHandler=e=>{if(!answered&&/^[1-4]$/.test(e.key)&&+e.key<=q.opts.length){answer(+e.key-1)}else if(answered&&e.key==='Enter'){e.preventDefault();$('#nx').click()}};
+}
+function settle(q,ok,given,t0,wrongHtml,extraHtml){
+  recAnswer({t:Date.now(),k:q.k,fin:C.cs.final||undefined,q:q.q,a:given,c:q.ansText,ok,ms:Date.now()-t0});
+  (save.nb[q.k]=save.nb[q.k]||[]);if(!save.nb[q.k].includes(q.id))save.nb[q.k].push(q.id);persist();
+  const fb=$('#fb');extraHtml=extraHtml||'';
+  if(ok){C.evidence++;C.c++;SFX.ok();fb.className='fb ok on';fb.innerHTML=`<b class="h">✔ ראיה נאספה!${q.hard?' <span class="hb">שאלה קשה</span>':''}</b>${extraHtml}${esc(q.e)}<div class="row"><button class="btn" id="nx">המשך ←</button></div>`}
+  else{C.candles--;C.lost++;C.w++;SFX.bad();setTimeout(SFX.candle,300);$('#qcard').classList.add('shake');C.queue.splice(Math.min(2,C.queue.length),0,q.t?mkQ(q.k,q.raw,+q.id.split(':')[1]):{...q});
+    fb.className='fb no on';fb.innerHTML=`<b class="h">✘ לא בדיוק – נר כבה 🕯️</b>${wrongHtml||''}${extraHtml}${esc(q.e)}<div class="row"><button class="btn" id="nx">המשך ←</button></div>`}
+  $('.meters').outerHTML=meters();$('#nx').onclick=()=>{SFX.page();nextQ()};$('#nx').focus({preventScroll:true});
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  keyHandler=e=>{if(e.key==='Enter'){e.preventDefault();$('#nx').click()}};
+}
+const normH=s=>String(s).replace(/[\u0591-\u05C7]/g,'').replace(/["'״׳`.,!?;:()\[\]–—־-]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+const TLAB={match:'התאמה',order:'סידור',multi:'סמנו את כל הנכונות',type:'השלמה',write:'כתבו תשובה'};
+function special(q,w,t0){const it=q.raw;let body='';
+  if(q.t==='match'){const opts=it.opts?it.opts:shuffle(it.items.map(x=>x[1]));q._rows=it.items;
+    body=`<div class="mtab">${it.items.map(([l],i)=>`<div class="mrow"><div class="ml">${esc(l)}</div><select class="msel" data-i="${i}"><option value="">— בחרו —</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select><div class="mfix"></div></div>`).join('')}</div>`}
+  else if(q.t==='order'){let arr=shuffle(it.items.slice());while(arr.join()===it.items.join())arr=shuffle(arr);q._arr=arr;body=`<div class="ord" id="ord"></div>`}
+  else if(q.t==='multi'){const all=shuffle([...it.yes.map(t=>({t,ok:true})),...it.no.map(t=>({t,ok:false}))]);q._all=all;
+    body=`<div class="opts">${all.map((x,i)=>`<button class="clue" data-i="${i}"><span class="box"></span><span>${esc(x.t)}</span></button>`).join('')}</div>`}
+  else if(q.t==='type'){body=`<input class="tin" id="tin" autocomplete="off" placeholder="הקלידו כאן...">`}
+  else if(q.t==='write'){body=`<textarea class="tin twr" id="tin" rows="5" placeholder="כתבו את התשובה במילים שלכם – כמו במבחן. כדאי להשתמש במושגים שלמדנו בכיתה."></textarea>`}
+  setView(`${head()}<div class="paper" id="qcard"><div class="witness"><div class="wface">${w[0]}</div><div class="wbody"><div class="wname">${esc(w[1])}${C.cs.final?` <span style="color:var(--ink2);font-weight:500">(${esc(CK[q.k].name)})</span>`:''}</div><span class="tfbadge hard">🔥 ${TLAB[q.t]}</span><div class="qtext">${esc(q.q)}</div></div></div>
+    ${body}<div style="margin-top:12px"><button class="btn" id="sub">לבדיקה ←</button></div><div class="fb" id="fb"></div></div>`);
+  let done=false;
+  if(q.t==='order'){const draw=()=>{$('#ord').innerHTML=q._arr.map((x,i)=>`<div class="orow" data-i="${i}"><span class="on">${i+1}</span><span class="ot">${esc(x)}</span><button class="ob" data-d="-1" data-i="${i}" ${i===0?'disabled':''}>▲</button><button class="ob" data-d="1" data-i="${i}" ${i===q._arr.length-1?'disabled':''}>▼</button></div>`).join('');
+      $$('.ob').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i,j=i+ +b.dataset.d;[q._arr[i],q._arr[j]]=[q._arr[j],q._arr[i]];SFX.click();draw()})};draw()}
+  if(q.t==='multi'){const sel=q._sel=new Set();$$('.clue').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;if(sel.has(i))sel.delete(i);else sel.add(i);b.classList.toggle('on',sel.has(i));b.querySelector('.box').textContent=sel.has(i)?'✓':'';SFX.click()})}
+  if(q.t==='type'){$('#tin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};setTimeout(()=>$('#tin').focus({preventScroll:true}),50)}
+  const submit=()=>{if(done)return;let ok=false,given='',wrong='',extra='';
+    if(q.t==='match'){const ss=$$('.msel');if(ss.some(s=>!s.value)){toast('צריך לבחור התאמה לכל שורה');return}
+      ok=true;given=ss.map((s,i)=>it.items[i][0]+' ← '+s.value).join(' · ');
+      ss.forEach((s,i)=>{s.disabled=true;const r=s.closest('.mrow');if(s.value===it.items[i][1])r.classList.add('good');else{ok=false;r.classList.add('bad');r.querySelector('.mfix').textContent='✔ '+it.items[i][1]}})}
+    else if(q.t==='order'){given=q._arr.join(' ← ');ok=q._arr.join('|')===it.items.join('|');
+      $$('.orow').forEach((r,i)=>r.classList.add(q._arr[i]===it.items[i]?'good':'bad'));$$('.ob').forEach(b=>b.disabled=true);
+      if(!ok)wrong=`הסדר הנכון:<ol class="olist">${it.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}
+    else if(q.t==='multi'){const sel=q._sel;if(!sel.size){toast('צריך לסמן לפחות תשובה אחת');return}ok=true;
+      given=[...sel].map(i=>q._all[i].t).join(' · ');
+      $$('.clue').forEach((b,i)=>{const x=q._all[i];if(sel.has(i)&&x.ok)b.classList.add('good');else if(sel.has(i)&&!x.ok){b.classList.add('bad');ok=false}else if(!sel.has(i)&&x.ok){b.classList.add('miss');ok=false}});
+      if(!ok)wrong='בירוק – נכון שסימנתם; במסגרת מקווקוות – נכון שפספסתם; באדום – לא נכון.<br>'}
+    else if(q.t==='type'){const v=$('#tin').value;if(!v.trim()){toast('צריך להקליד תשובה');return}given=v;const n=normH(v).replace(/ /g,'');
+      ok=it.a.some(a=>{const A=normH(a).replace(/ /g,'');return n===A||n.replace(/^[הובל]/,'')===A||n===A.replace(/^[הובל]/,'')});
+      $('#tin').disabled=true;$('#tin').classList.add(ok?'good':'bad');if(!ok)wrong=`התשובה: <b>${esc(it.a[0])}</b><br>`}
+    else if(q.t==='write'){const v=$('#tin').value;if(v.trim().length<12){toast('כתבו תשובה מלאה – לפחות משפט אחד');return}given=v;const n=' '+normH(v)+' ';
+      const found=it.keys.map(g=>g.k.some(k=>n.includes(normH(k)))),cnt=found.filter(Boolean).length;ok=cnt>=it.need;$('#tin').disabled=true;
+      extra=`<div class="kchk"><b>רעיונות שנבדקו (צריך ${it.need} לפחות – נמצאו ${cnt}):</b>${it.keys.map((g,i)=>`<div class="${found[i]?'y':'n'}">${found[i]?'✔':'✘'} ${esc(g.l)}</div>`).join('')}</div><div class="model"><b>תשובה לדוגמה:</b> ${esc(it.model)}</div>`}
+    done=true;$('#sub').style.display='none';settle(q,ok,given,t0,wrong,extra)};
+  $('#sub').onclick=submit;
+  keyHandler=e=>{if(e.key==='Enter'&&!done){e.preventDefault();submit()}};
 }
 function clueRound(){
   const items=shuffle([...CLUE_TRUE.map(t=>({t,ok:true})),...shuffle(CLUE_FALSE).slice(0,3).map(t=>({t,ok:false}))]);const sel=new Set();
@@ -818,7 +980,7 @@ function closeOv(){$('#ov').classList.remove('on')}
 function openNotebook(){SFX.page();const tot=Object.values(save.nb).reduce((a,b)=>a+b.length,0);
   $('#ov').innerHTML=`<div class="in"><div class="paper nb"><div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1">📓 פנקס הבלש</h2><button class="btn" id="cl">סגירה ✕</button></div>
    <p style="color:var(--ink2);margin:6px 0 0">כל שאלה שנפתחה בחקירה נרשמת כאן עם התשובה וההסבר – מושלם לחזרה לפני המבחן. (${tot} רשומות)</p>
-   ${MAIN.map(c=>{const ids=(save.nb[c.k]||[]);return `<h3>${c.icon} ${esc(c.name)} – ${esc(c.sub)}</h3>${ids.length?ids.map(id=>{const q=qById(id);if(!q)return '';return `<div class="ent"><b>${esc(q.q)}</b><br><span class="a">← ${esc(q.opts[q.ans])}</span><br><span class="x">${esc(q.e)}</span></div>`}).join(''):'<div class="empty">עוד לא נחקר.</div>'}`}).join('')}</div></div>`;
+   ${MAIN.map(c=>{const ids=(save.nb[c.k]||[]);return `<h3>${c.icon} ${esc(c.name)} – ${esc(c.sub)}</h3>${ids.length?ids.map(id=>{const q=qById(id);if(!q)return '';return `<div class="ent"><b>${esc(q.q)}</b><br><span class="a">← ${esc(q.ansText)}</span><br><span class="x">${esc(q.e)}</span></div>`}).join(''):'<div class="empty">עוד לא נחקר.</div>'}`}).join('')}</div></div>`;
   $('#ov').classList.add('on');$('#ov').scrollTop=0;$('#cl').onclick=closeOv}
 async function drawCert(){try{await document.fonts.ready}catch(e){}
   const W=1200,H=860,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
