@@ -1416,7 +1416,7 @@ async function openParent(){
     renderParent(Object.values(log.sessions),'loading');
     let done=false;const timer=setTimeout(()=>{if(!done)renderParent(Object.values(log.sessions),'timeout')},10000);
     try{const snap=await db.collection('sessions').orderBy('last','desc').limit(400).get();done=true;clearTimeout(timer);
-      const m={};Object.values(log.sessions).forEach(s=>m[s.id]=s);snap.docs.forEach(d=>{const v=d.data();if(v&&v.id){if(!m[v.id]||(v.answers||[]).length>(m[v.id].answers||[]).length)m[v.id]=v}});
+      const m={};Object.values(log.sessions).forEach(s=>m[s.id]=s);snap.docs.forEach(d=>{const v=d.data();if(v&&v.id&&!v.game){if(!m[v.id]||(v.answers||[]).length>(m[v.id].answers||[]).length)m[v.id]=v}});
       renderParent(Object.values(m),'cloud');
     }catch(e){done=true;clearTimeout(timer);renderParent(Object.values(log.sessions),e&&e.code==='permission-denied'?'denied':'error')}
   }
