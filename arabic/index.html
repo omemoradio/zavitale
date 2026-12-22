@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מי דפק בדלת של ודאד?</title>
+<meta name="claude:search" content="משחק תעלומה בעברית ללימוד ערבית למתחילים. פותרים שאלות על אותיות, ניקוד, מספרים, אוצר מילים וחמשת עמודי האסלאם, פותחים דלתות בסמטה, אוספים חלקי פתק קרוע בערבית וקוראים אותו. כולל גיליון חומר מרוכז וסדנת כתיבה של אותיות. Arabic beginners study quiz game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Suez+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#0b3f4a;--deep:#072d36;--card:#fffdf5;--stone:#f0dfbd;--stone2:#dcc597;--ink:#12313a;--ink2:#4c666c;--red:#c2334d;--green:#23793f;--turq:#1b8f88;--lamp:#ffd15c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--night);color:var(--stone);font:500 17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Suez One',Rubik,serif;font-weight:400;line-height:1.2}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.ar{font-family:'Noto Naskh Arabic',serif;font-size:1.32em;line-height:1.5;font-weight:700}
+#app{max-width:940px;margin:0 auto;padding:10px 14px 48px}
+#top{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+#top .t{font:400 19px 'Suez One';color:var(--lamp);flex:1;white-space:nowrap}
+.ib{background:var(--deep);color:var(--stone);border:1px solid #2c6a76;border-radius:10px;padding:8px 12px;font-size:15px;min-height:44px}
+.ib:hover{border-color:var(--lamp)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:11px 22px;min-height:46px;font:700 18px Rubik;box-shadow:0 3px 0 #7c1a2d}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7c1a2d}
+.btn:disabled{opacity:.45}
+.btn.lamp{background:var(--lamp);color:#3a2a00;box-shadow:0 3px 0 #a87a10}
+.btn.line{background:none;box-shadow:none;border:2px solid currentColor;color:var(--stone)}
+.paper .btn.line{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.row.c{justify-content:center}
+.paper{background:var(--card);color:var(--ink);border-radius:14px;padding:18px 20px;box-shadow:0 8px 26px #0005}
+.center{text-align:center}.mut{color:var(--ink2)}
+.shake{animation:shk .4s}@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:680px){#top .t{flex:1 0 100%;text-align:center}#top{justify-content:center}.ohead h2{flex:1 0 100%;font-size:22px}.ohead .btn{font-size:16px;padding:8px 14px}}
+/* שער */
+.hero{text-align:center}
+.hero svg{display:block;width:100%;height:auto;border-radius:18px}
+.hero h1{font-size:clamp(33px,7vw,54px);margin:18px 0 6px;color:#fff6dd}
+.hero p{margin:0 auto;max-width:560px;font-size:18px}
+.glow{animation:gl 3s infinite ease-in-out}@keyframes gl{50%{opacity:.6}}
+/* פתק */
+.pnote{background:var(--card);color:var(--ink);border-radius:4px;padding:10px 14px 14px;margin:0 auto 18px;max-width:720px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),94% 100%,86% calc(100% - 8px),78% 100%,69% calc(100% - 9px),60% 100%,52% calc(100% - 7px),43% 100%,34% calc(100% - 9px),25% 100%,16% calc(100% - 7px),8% 100%,0 calc(100% - 9px))}
+.pnote h3{margin:0 0 6px;font-size:18px;text-align:center}
+.slots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.slot{height:66px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 30px/1 'Noto Naskh Arabic',serif;background:#f3e8cf;color:var(--ink)}
+.slot.off{background:repeating-linear-gradient(45deg,#e6d8b8 0 6px,#ded0ae 6px 12px);color:#8a7a55;font:700 20px Rubik}
+@media(max-width:560px){.slots{grid-template-columns:repeat(4,1fr)}.slot{height:56px;font-size:27px}}
+/* סמטה */
+.alley{background:linear-gradient(#e9d4a8,#d9bd86);border-radius:18px;padding:16px 14px 0;color:var(--ink);overflow:hidden}
+.alley h2{margin:0;text-align:center;font-size:27px}.alley>p{margin:2px 0 14px;text-align:center;color:#4a3a18}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 14px;align-items:end}
+@media(max-width:680px){.doors{grid-template-columns:repeat(2,1fr)}}
+.door{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;color:var(--ink)}
+.plate{background:#fff;border:3px solid #1f63b5;border-radius:7px;font:700 22px/1.2 'Noto Naskh Arabic',serif;color:#1f63b5;padding:0 12px 2px;margin-bottom:6px}
+.leaf{width:100%;height:158px;border-radius:90px 90px 0 0;background:var(--d);border:7px solid #fbf1da;border-bottom:0;position:relative;display:flex;align-items:center;justify-content:center;padding:26px 24px 6px;color:#fff;transition:transform .15s}
+.leaf::before{content:'';position:absolute;inset:9px 9px 0;border:2px dotted #ffffff70;border-bottom:0;border-radius:80px 80px 0 0}
+.leaf::after{content:'';position:absolute;inset-inline-end:16px;top:60%;width:11px;height:11px;border-radius:50%;background:var(--lamp)}
+.door:hover .leaf{transform:translateY(-4px)}
+.leaf b{font:400 19px/1.25 'Suez One'}
+.door.open .leaf{background:radial-gradient(circle at 50% 60%,#fff3c4,var(--lamp) 70%);color:var(--ink)}
+.door.open .leaf .fr{font:700 38px/1.1 'Noto Naskh Arabic',serif;display:block}
+.sub{font-size:13.5px;line-height:1.35;padding:7px 2px 12px;min-height:70px}
+.sub i{display:block;font-style:normal;color:#8a4b00;font-size:17px;letter-spacing:2px}
+/* שאלה */
+.chead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chead h2{margin:0;font-size:25px;color:#fff6dd;flex:1}
+.lamps{display:flex;gap:3px}.lamps svg{width:27px;height:38px;transition:.4s}.lamps .out{filter:grayscale(1) brightness(.55)}
+.ev{display:flex;gap:4px}.ev i{width:18px;height:18px;border-radius:4px;background:var(--deep);border:1px solid #3b7986}
+.ev i.on{background:conic-gradient(#fff 25%,var(--turq) 0 50%,#fff 0 75%,var(--turq) 0);border-color:#fff}
+.wit{display:flex;gap:10px;align-items:center;color:var(--ink2);font-size:15px;margin-bottom:6px}.wit span{font-size:32px;line-height:1}
+.tag{background:var(--ink);color:#fff;font:700 13px Rubik;border-radius:6px;padding:2px 9px}
+.qt{font:700 21px/1.5 Rubik}
+.bigar{font:700 clamp(64px,15vw,96px)/1.75 'Noto Naskh Arabic',serif;text-align:center;background:var(--stone);border-radius:12px;margin:10px 0 0;white-space:pre-wrap;padding:0 10px}
+.bigar.long{font-size:clamp(34px,8vw,52px)}
+.opts{display:grid;gap:9px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt,.clue{background:#fff;border:2px solid #cdbf9c;border-radius:12px;padding:10px 14px;min-height:48px;text-align:start;font:500 17px/1.45 Rubik;color:var(--ink);display:flex;gap:10px;align-items:center}
+.opt:hover:not(:disabled),.clue:hover{border-color:var(--turq)}
+.opt .k,.box{flex:none;width:27px;height:27px;border-radius:50%;background:var(--stone);display:flex;align-items:center;justify-content:center;font:700 14px Rubik}
+.box{border-radius:6px}
+.aro .ar{font-size:36px;line-height:1.5}
+.good{border-color:var(--green)!important;background:#e5f4e3!important}
+.bad{border-color:var(--red)!important;background:#fbe3e5!important}
+.miss{border-color:var(--green)!important;border-style:dashed!important}
+.clue.on{border-color:var(--turq);background:#e2f4f2}.clue.on .box{background:var(--turq);color:#fff}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;border:2px solid;animation:pop .25s}
+.fb.ok{background:#e5f4e3;border-color:var(--green);color:#164a26}.fb.no{background:#fbe3e5;border-color:var(--red);color:#631422}
+.fb b.h{display:block;font:400 20px 'Suez One'}
+.mrow{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:8px;align-items:center}
+.ml{font:700 19px Rubik;background:var(--stone);border-radius:10px;padding:4px 12px;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ml .ar{font-size:33px}
+.ms{border:2px dashed #b3a37c;background:#fff;border-radius:10px;min-height:52px;font:500 16px/1.3 Rubik;color:var(--ink);padding:6px 10px}
+.ms.act{border:3px solid var(--turq);background:#e2f4f2}.ms.has{border-style:solid}
+.fix{display:block;color:var(--green);font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip2{background:var(--night);color:#fff;border:0;border-radius:10px;min-height:46px;padding:8px 15px;font:500 16px Rubik}
+.chip2:disabled{opacity:.25}
+.orow{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #cdbf9c;border-radius:10px;padding:5px 10px;margin-top:7px}
+.orow span{flex:1;font-weight:500}.orow .ar{font-size:30px;line-height:1.4}
+.ob{width:46px;height:44px;border-radius:9px;border:0;background:var(--stone);font-size:16px}.ob:disabled{opacity:.3}
+.tin{width:100%;font:500 18px/1.5 Rubik;padding:10px 12px;border-radius:10px;border:2px solid #cdbf9c;background:#fff;color:var(--ink);margin-top:10px}
+.wline{background:linear-gradient(transparent 66%,#1f63b5 66% calc(66% + 2px),transparent calc(66% + 2px)),#fff;border:2px solid #cdbf9c;border-radius:12px;height:132px;text-align:center;font:700 74px/126px 'Noto Naskh Arabic',serif;margin-top:12px;overflow:hidden;color:var(--ink)}
+.wline.num{font-size:58px}
+.wline small{font:500 16px Rubik;color:var(--ink2)}
+.tiles{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:12px}
+.tile{width:66px;height:70px;border:0;border-radius:12px;background:var(--turq);color:#fff;font:700 36px/1 'Noto Naskh Arabic',serif;box-shadow:0 4px 0 #0f5c57}
+.tile:disabled{opacity:.25}.tile.del{background:var(--stone2);color:var(--ink);box-shadow:0 4px 0 #a89160;font:700 16px Rubik}
+.pad{direction:ltr;max-width:420px;margin-inline:auto}
+/* שכבות */
+#ov{position:fixed;inset:0;background:#04222aee;z-index:50;display:none;overflow:auto;padding:14px}
+#ov.on{display:block}#ov .in{max-width:900px;margin:0 auto}
+.ohead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:-14px;background:var(--card);padding:10px 0;z-index:2}
+.ohead h2{margin:0;flex:1;font-size:26px}
+.st h3{font-size:23px;color:var(--red);margin:26px 0 8px}
+.st ul{margin:0;padding-inline-start:20px}.st li{margin:4px 0}
+.jump{display:flex;flex-wrap:wrap;gap:7px}.jump button{border:0;background:var(--stone);border-radius:9px;padding:8px 12px;min-height:40px;font-weight:500;font-size:15px}
+.g{display:grid;gap:9px}.g3{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.g2{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.cell{background:#f7edd5;border-radius:11px;padding:6px 12px 10px;text-align:center;line-height:1.35}
+.cell .A{font:700 46px/1.6 'Noto Naskh Arabic',serif;display:block}
+.cell b{display:block}
+.cell .say{border:0;background:none;font-size:18px;min-width:40px;min-height:36px}
+.ft{width:100%;border-collapse:collapse}.ft th{font-size:14px;padding:6px 3px;background:var(--ink);color:#fff}.ft td{text-align:center;border-bottom:1px solid #dccba3;padding:2px}.ft td.A{font:700 40px/1.7 'Noto Naskh Arabic',serif}
+@media(max-width:560px){.ft th{font-size:12.5px}.ft td{font-size:14px}.ft td.A{font-size:32px}}
+.pil{background:#f7edd5;border-radius:11px;padding:10px 16px;margin-top:9px}.pil b.p{font:400 20px 'Suez One'}
+.quiz .hid{background:#cbb98d;color:transparent;border-radius:7px;cursor:pointer;user-select:none}
+.ent{border-bottom:1px solid #dccba3;padding:8px 0}.ent .a{color:var(--green);font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--lamp);color:#3a2a00;padding:9px 18px;border-radius:12px;font-weight:700;z-index:60;display:none}
+#wc{width:100%;max-width:640px;display:block;margin:10px auto 0;border:2px solid #cdbf9c;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.picks button{border:2px solid #cdbf9c;background:#fff;border-radius:10px;min-width:48px;min-height:48px;font:700 25px/1 'Noto Naskh Arabic',serif;padding:4px 10px 8px}.picks .on{background:var(--turq);color:#fff}.picks .dn{border-color:var(--green)}
+#cert img{width:100%;border-radius:12px}
+/* הורים */
+#parent{position:fixed;inset:0;background:#0b0b12;color:#eee;overflow:auto;display:none;z-index:100;font:500 15px/1.5 Rubik}
+#parent.on{display:block}#parent .pw{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+#parent h1{font:700 26px Rubik;margin:0}#parent h2{font:700 18px Rubik;margin:28px 0 10px;color:#ffd400}
+.ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.ptop .sp{flex:1}
+.chip{display:inline-block;border:1px solid #555;border-radius:999px;padding:3px 12px;font-size:13px;color:#ccc}.chip.ok{border-color:#3a6;color:#7e7}
+.pbtn{background:#1c1c28;color:#fff;border:1px solid #444;border-radius:8px;padding:7px 14px;font:700 14px Rubik}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.card{background:#151520;border:1px solid #2a2a3a;border-radius:10px;padding:12px 14px}.card b{display:block;font:700 26px Rubik}.card span{color:#aaa;font-size:13px}
+table.pt{width:100%;border-collapse:collapse;font-size:14px}table.pt th{text-align:start;color:#999;border-bottom:1px solid #333;padding:6px 8px}table.pt td{border-bottom:1px solid #222;padding:7px 8px}
+.pbar{height:12px;background:#262636;border-radius:6px;overflow:hidden;position:relative}.pbar i{position:absolute;right:0;top:0;bottom:0}
+.rec{background:#1a1a10;border:1px solid #554;border-radius:10px;padding:12px 14px;margin-top:12px}.muted{color:#888}
+.mist td:nth-child(4){color:#f88}.mist td:nth-child(5){color:#8f8}
+.pview{margin-top:18px;display:flex;align-items:center;gap:10px;background:#151520;border-radius:10px;padding:10px 14px}.pview select{background:#000;color:#ff0;border:1px solid #555;border-radius:6px;font:700 15px Rubik;padding:4px 8px}
+</style>
+</head>
+<body>
+<div id="app"><div id="top"></div><main id="view"></main></div>
+<div id="ov"></div><div id="toast" role="status"></div>
+<div id="parent"><div class="pw" id="pw"></div></div>
+<script>
+/* ===== חומר המבחן: כל השאלות =====
+ [שאלה, נכון, [לא נכון...], הסבר, תצוגה גדולה?]   |  {tf:true,q,a,e,big?}
+ {t:'match',q,items:[[שורה,התאמה]],opts?,e}  {t:'order',q,items,e}  {t:'multi',q,yes,no,e}
+ {t:'type',q,a:[..],e}  {t:'write',q,keys:[{l,k}],need,model,e}
+ {t:'join',q,word,extra:[אותיות מסיחות],e}  בונים מילה מאותיות
+ {t:'pad',q,a,e}  מקלדת ספרות ערביות (בתאריך: היום ראשון)
+*/
+const J='\u200d',N='\u200c'; // J = צורה מחוברת, N = ניתוק מכוון
+const CASES=[
+{k:'rules',name:'כללי הכתב',sub:'28 אותיות, צורות, גבהים ונקודות',need:6,frag:'زار',door:'#1f63b5',
+ witnesses:[['👵','סבתא של ודאד'],['🧑‍🏫','המורה לערבית'],['🖋️','הקליגרף']],
+ intro:'הקליגרף מרים עט מהדף: "מישהו השאיר פתק בערבית? אז קודם כול צריך לדעת איך הכתב הזה עובד."',
+ bank:[
+ ['כמה אותיות יש בערבית?','28',['22','26','30'],'בעברית יש 22 אותיות, ובערבית 28.'],
+ ['לאותיות יש צורות שונות לפי המקום שלהן במילה. אילו צורות?','תחילית, אמצעית וסופית',['גדולה, בינונית וקטנה','דפוס, כתב ומודגשת','רגילה, מנוקדת וכפולה'],'אותה אות נראית אחרת בתחילת מילה, באמצע מילה ובסוף מילה.'],
+ {tf:true,q:'בערבית כל האותיות מגיעות לאותו גובה.',a:false,e:'לא נכון. יש אותיות של שליש שורה, חצי שורה ושורה שלמה, ולפעמים הן יורדות גם מתחת לשורה.'},
+ ['לפעמים שתי אותיות נראות כמעט אותו דבר. מה מבדיל ביניהן?','נקודות או סימן כלשהו',['צבע העט','הרווח שלפניהן','המקום שלהן בדף'],'לפעמים כל מה שמבדיל בין האותיות הן הנקודות או סימן כלשהו. לכן אסור לשכוח נקודות!'],
+ ['מה ההבדל בין שתי האותיות?','נקודה אחת מעל',['נקודה אחת מתחת','שתי נקודות מעל','הגובה שלהן'],'د היא דאל, ו־ذ היא ד׳אל. אותה צורה, ורק הנקודה מבדילה.','د   ذ'],
+ ['מה עושות רוב האותיות בערבית?','מתחברות לאות שבאה אחריהן',['נכתבות תמיד בנפרד','מתחברות רק לאות שלפניהן','נכתבות רק בסוף מילה'],'רוב האותיות מתחברות לאות שבאה אחריהן, חוץ משש אותיות יוצאות דופן.'],
+ ['כמה אותיות יוצאות דופן לא מתחברות לאות שאחריהן?','6',['4','8','28'],'שש אותיות: אלה אותיות דוד׳ ארז.'],
+ {t:'multi',q:'לאילו גבהים יכולות להגיע אותיות בערבית?',yes:['שליש שורה','חצי שורה','שורה שלמה','גם מתחת לשורה'],no:['שלוש שורות','שתי שורות'],e:'האותיות מגיעות בגדלים שונים: שליש שורה, חצי שורה, שורה, ולפעמים גם מתחת לשורה.'},
+ {t:'match',q:'זו האות בא בארבע צורות. התאימו כל צורה למקום שלה:',items:[['ب'+J,'תחילת מילה'],[J+'ب'+J,'אמצע מילה'],[J+'ب','סוף מילה, מתחברת'],['ب','סוף מילה, עצמאית']],e:'קו חיבור רק משמאל = תחילת מילה. קו משני הצדדים = אמצע. קו רק מימין = סוף, מתחברת. בלי קווים = עצמאית.'},
+ {t:'type',q:'השלימו מספר: באלף־בית הערבי יש ___ אותיות.',a:['28','٢٨','עשרים ושמונה'],e:'28 אותיות.'},
+ {tf:true,q:'כל 28 האותיות בערבית מתחברות לאות שאחריהן.',a:false,e:'לא נכון. שש אותיות דוד׳ ארז לא מתחברות לאות שאחריהן.'},
+ {tf:true,q:'לפעמים רק נקודה מבדילה בין שתי אותיות.',a:true,e:'נכון. למשל ر (רא) ו־ز (זאי).'},
+ ['באיזו צורה מופיעה כאן האות יא?','אמצעית',['תחילית','סופית','עצמאית'],'במילה بيت (בית) היא נמצאת באמצע: לפניה בא ואחריה תא.','بيت'],
+ ['באיזו צורה מופיעה כאן האות בא?','תחילית',['אמצעית','סופית','עצמאית'],'במילה بنت (בת) הבא היא האות הראשונה, מימין.','بنت'],
+ ['באיזו צורה מופיעה כאן האות תא?','סופית',['תחילית','אמצעית','היא לא מופיעה'],'במילה بنت (בת) התא היא האחרונה, משמאל, ומחוברת לנון.','بنت'],
+ {t:'write',q:'כתבו במילים שלכם שני כללים שלמדתם על הכתב הערבי.',keys:[{l:'יש 28 אותיות',k:['28','עשרים ושמונה']},{l:'צורות שונות לפי המקום במילה',k:['צור','תחילי','תחילת','אמצע','סופית','סוף']},{l:'אותיות מתחברות, חוץ משש',k:['מתחבר','מחובר','חיבור','דוד']},{l:'גבהים שונים',k:['גובה','גבה','גדל','גודל','שליש','שורה']},{l:'נקודות מבדילות בין אותיות',k:['נקוד','סימן']}],need:2,model:'בערבית יש 28 אותיות. רוב האותיות מתחברות לאות שאחריהן, חוץ משש אותיות דוד׳ ארז.',e:'שננו את חמשת הכללים: מספר האותיות, צורות, גבהים, נקודות וחיבור.'},
+]},
+{k:'dod',name:'דוד׳ ארז',sub:'שש האותיות שלא מתחברות הלאה',need:6,frag:'داود',door:'#c2334d',
+ witnesses:[['👨‍🍳','האופה'],['🧔','השכן ממול'],['🖋️','הקליגרף']],
+ intro:'האופה מנגב קמח מהידיים: "שש אותיות עקשניות. הן לא נותנות יד לאות שאחריהן, בשום אופן."',
+ bank:[
+ {t:'multi',q:'סמנו את כל אותיות דוד׳ ארז:',yes:['د','و','ذ','ا','ر','ز'],no:['ب','ن','ت'],e:'ד – د, ו – و, ד׳ – ذ, א – ا, ר – ر, ז – ز.'},
+ ['מה מיוחד באותיות דוד׳ ארז?','הן לא מתחברות לאות שאחריהן',['הן לא מתחברות לאות שלפניהן','הן נכתבות רק בתחילת מילה','הן האותיות היחידות עם נקודות'],'הן מתחברות רק לאות שלפניהן, ולא לאות שאחריהן.'],
+ {tf:true,q:'אותיות דוד׳ ארז מתחברות לאות שלפניהן.',a:true,e:'נכון. הן מתחברות רק לאות שלפניהן. למשל ב־باب האליף מחוברת לבא שלפניה.'},
+ ['איזו אות זו?','דאל (ד)',['ד׳אל (ד׳)','רא (ר)','ואו (ו)'],'د = דאל. שליש שורה, בלי נקודה.','د'],
+ ['איזו אות זו?','ד׳אל (ד׳)',['דאל (ד)','זאי (ז)','נון (נ)'],'ذ = ד׳אל. כמו דאל, עם נקודה מעל.','ذ'],
+ ['איזו אות זו?','רא (ר)',['זאי (ז)','דאל (ד)','ואו (ו)'],'ر = רא. יורדת מתחת לשורה, בלי נקודה.','ر'],
+ ['איזו אות זו?','זאי (ז)',['רא (ר)','ד׳אל (ד׳)','נון (נ)'],'ز = זאי. כמו רא, עם נקודה מעל.','ز'],
+ ['איזו אות זו?','ואו (ו)',['רא (ר)','דאל (ד)','אליף (א)'],'و = ואו. עיגול קטן על השורה וזנב שיורד מתחתיה.','و'],
+ ['איזו אות זו?','אליף (א)',['דאל (ד)','רא (ר)','ואו (ו)'],'ا = אליף. קו ישר בגובה שורה שלמה.','ا'],
+ {t:'match',q:'התאימו לכל אות את השם שלה:',items:[['د','דאל'],['و','ואו'],['ذ','ד׳אל'],['ا','אליף'],['ر','רא'],['ز','זאי']],e:'שימו לב לזוגות: د/ذ וגם ر/ز. רק הנקודה מבדילה.'},
+ {t:'match',q:'איפה כותבים כל אות ביחס לשורה?',items:[['د','שליש שורה'],['و','מתחת לשורה'],['ا','שורה שלמה'],['ر','מתחת לשורה'],['ذ','שליש שורה']],opts:['שליש שורה','שורה שלמה','מתחת לשורה'],e:'د ו־ذ: שליש שורה. ا: שורה שלמה. و, ر ו־ز יורדות מתחת לשורה.'},
+ ['איזו מהאותיות מגיעה לגובה שורה שלמה?','ا',['د','و','ر'],'האליף היא קו ישר בגובה שורה שלמה.'],
+ {t:'multi',q:'אילו אותיות יורדות מתחת לשורה?',yes:['و','ر','ز'],no:['د','ذ','ا'],e:'ואו, רא וזאי יורדות מתחת לשורה.'},
+ ['למה האות האחרונה במילה הזו לא מחוברת?','כי לפניה יש אליף, שלא מתחברת הלאה',['כי בא אף פעם לא מתחברת','כי בסוף מילה תמיד כותבים בנפרד','כי זו טעות כתיב'],'אליף היא מאותיות דוד׳ ארז, ולכן הבא שאחריה נכתבת בצורה עצמאית.','باب'],
+ {t:'join',q:'בנו את המילה "דאר" (בית):',word:'دار',extra:['ذ','ز'],e:'دار: כל שלוש האותיות מדוד׳ ארז, ולכן אף אחת לא מתחברת.'},
+ {t:'join',q:'בנו את המילה "זאר" (ביקר):',word:'زار',extra:['د','و'],e:'زار: זאי עם נקודה בהתחלה, ורא בלי נקודה בסוף.'},
+ ['איזו מילה כתובה רק באותיות דוד׳ ארז?','زار',['بنت','بيت','باب'],'זאי, אליף, רא: שלושתן מדוד׳ ארז, ולכן המילה כולה לא מחוברת.'],
+ {t:'order',q:'סדרו את האותיות לפי הסדר של "דוד׳ ארז":',items:['د','و','ذ','ا','ر','ز'],e:'ד־ו־ד׳־א־ר־ז.'},
+]},
+{k:'bnt',name:'אותיות בנת״י',sub:'בור, נורה, תקרה, ים',need:6,frag:'بيت',door:'#1b8f88',
+ witnesses:[['🧒','הילד מהקומה השנייה'],['👵','סבתא של ודאד'],['🐈','החתול של הסמטה']],
+ intro:'הילד לוחש: "יש לי סוד לזכור את הנקודות: בור, נורה, תקרה וים."',
+ bank:[
+ {t:'match',q:'התאימו לכל אות את השם שלה:',items:[['ب','בא'],['ن','נון'],['ت','תא'],['ي','יא']],e:'ب בא, ن נון, ت תא, ي יא.'},
+ {t:'match',q:'איפה הנקודות? התאימו לכל אות (צורה תחילית) את הרמז שלה:',items:[['ب'+J,'אחת מתחת (בור)'],['ن'+J,'אחת מעל (נורה)'],['ت'+J,'שתיים מעל (תקרה)'],['ي'+J,'שתיים מתחת (ים)']],e:'בור למטה, נורה למעלה, תקרה למעלה, ים למטה.'},
+ ['מה מילת הרמז "בור" עוזרת לזכור?','שהנקודה של בא נמצאת למטה',['שהנקודה של בא נמצאת למעלה','שלבא יש שתי נקודות','שבא לא מתחברת הלאה'],'בור נמצא למטה, כמו הנקודה של בא.'],
+ ['איזו מילת רמז שייכת לאות תא?','תקרה',['בור','נורה','ים'],'התקרה למעלה: לתא יש שתי נקודות מעל.'],
+ ['איזו אות זו (תחילת מילה)?','נון (נ)',['בא (ב)','תא (ת)','יא (י)'],'נקודה אחת מעל = נורה = נון.','ن'+J],
+ ['איזו אות זו (אמצע מילה)?','תא (ת)',['נון (נ)','בא (ב)','יא (י)'],'שתי נקודות מעל = תקרה = תא.',J+'ت'+J],
+ ['איזו אות זו (אמצע מילה)?','יא (י)',['בא (ב)','תא (ת)','נון (נ)'],'שתי נקודות מתחת = ים = יא.',J+'ي'+J],
+ ['איזו אות זו (תחילת מילה)?','בא (ב)',['יא (י)','נון (נ)','תא (ת)'],'נקודה אחת מתחת = בור = בא.','ب'+J],
+ ['איך נראית נון בסוף מילה?',J+'ن',[J+'ب',J+'ت',J+'ي'],'נון סופית היא קערה עמוקה שיורדת מתחת לשורה, עם נקודה אחת מעל.'],
+ ['איך נראית יא בסוף מילה?',J+'ي',[J+'ن',J+'ب',J+'ت'],'יא סופית יורדת מתחת לשורה, עם שתי נקודות מתחת.'],
+ {tf:true,q:'אותיות בנת״י מתחברות גם לאות שאחריהן.',a:true,e:'נכון. הן לא מאותיות דוד׳ ארז, ולכן הן מתחברות משני הצדדים.'},
+ ['מה הגובה של אותיות בנת״י בתחילת מילה?','שליש שורה',['חצי שורה','שורה שלמה','מתחת לשורה'],'שליש שורה, ומה שמבדיל ביניהן הן הנקודות.'],
+ {t:'multi',q:'אילו אותיות יורדות מתחת לשורה כשהן בסוף מילה?',yes:['ن','ي'],no:['ب','ت'],e:'נון ויא יורדות מתחת לשורה. בא ותא יושבות על השורה.'},
+ {t:'match',q:'התאימו כל צורה של נון למקום שלה:',items:[['ن'+J,'תחילת מילה'],[J+'ن'+J,'אמצע מילה'],[J+'ن','סוף מילה, מתחברת'],['ن','סוף מילה, עצמאית']],e:'מסתכלים איפה קו החיבור: משמאל, משני הצדדים, מימין או בכלל לא.'},
+ {t:'join',q:'בנו את המילה "בנת" (בת):',word:'بنت',extra:['ي','ز'],e:'بنت: בור, נורה, תקרה.'},
+ {t:'join',q:'בנו את המילה "בית":',word:'بيت',extra:['ن','د'],e:'بيت: בור, ים, תקרה.'},
+ {t:'join',q:'בנו את המילה "בנתי" (הבת שלי):',word:'بنتي',extra:['ر','ا'],e:'بنتي: כל ארבע אותיות בנת״י ברצף!'},
+ ['במחברת כתבנו לפעמים קו קטן במקום שתי נקודות. באילו אותיות?','תא ויא',['בא ונון','נון ותא','בא ויא'],'לתא וליא יש שתי נקודות, ובכתב יד מותר לחבר אותן לקו קטן.'],
+ ['איזו כתיבה של "בת" היא הנכונה?','بنت',['ب'+N+'ن'+N+'ت','نبت','بيت'],'האותיות ב־נ־ת צריכות להיות מחוברות, ובסדר הנכון.'],
+]},
+{k:'vowels',name:'סימני הניקוד',sub:'פתחה, כסרה, דמה וסוכון',need:6,frag:'وداد',door:'#d98a1c',
+ witnesses:[['🎵','המוזיקאית'],['🧑‍🏫','המורה לערבית'],['👵','סבתא של ודאד']],
+ intro:'המוזיקאית מכוונת עוּד: "האותיות הן המיתרים. סימני הניקוד הם הצליל."',
+ bank:[
+ {t:'match',q:'התאימו לכל סימן בעברית את השם שלו בערבית:',items:[['פתח','פתחה'],['חיריק','כסרה'],['קיבוץ','דמה'],['שווא','סוכון']],e:'פתח – פתחה, חיריק – כסרה, קיבוץ – דמה, שווא – סוכון.'},
+ {t:'match',q:'התאימו לכל אות מנוקדת את הצליל שלה:',items:[['بَ','a'],['بِ','i'],['بُ','u'],['بْ','בלי תנועה']],e:'בַּ, בִּ, בֻּ, בְּ.'},
+ {t:'match',q:'איך קוראים לסימן?',items:[['دَ','פתחה'],['دِ','כסרה'],['دُ','דמה'],['دْ','סוכון']],e:'קו מעל – פתחה. קו מתחת – כסרה. ואו קטנה מעל – דמה. עיגול מעל – סוכון.'},
+ ['איך קוראים את זה?','da',['di','du','d'],'קו קטן מעל האות = פתחה = a.','دَ'],
+ ['איך קוראים את זה?','ti',['ta','tu','t'],'קו קטן מתחת לאות = כסרה = i.','تِ'],
+ ['איך קוראים את זה?','zu',['za','zi','z'],'ואו קטנה מעל האות = דמה = u.','زُ'],
+ ['איך קוראים את זה?','n (בלי תנועה)',['na','ni','nu'],'עיגול קטן מעל האות = סוכון = חסר תנועה.','نْ'],
+ ['איזה סימן נכתב מתחת לאות?','כסרה',['פתחה','דמה','סוכון'],'רק הכסרה (i) נכתבת מתחת. שאר הסימנים נכתבים מעל.'],
+ {t:'multi',q:'אילו סימנים נכתבים מעל האות?',yes:['פתחה','דמה','סוכון'],no:['כסרה'],e:'רק הכסרה נכתבת מתחת לאות.'},
+ {tf:true,q:'סוכון מתאים לשווא בעברית: אין תנועה.',a:true,e:'נכון. סוכון הוא עיגול קטן, ופירושו חסר תנועה.'},
+ {tf:true,q:'כסרה ופתחה נראות אותו דבר, אבל אחת מתחת לאות ואחת מעליה.',a:true,e:'נכון. שתיהן קו קטן: פתחה מעל (a), כסרה מתחת (i).'},
+ {tf:true,q:'הדמה נשמעת כמו פתח.',a:false,e:'לא נכון. הדמה נשמעת u, כמו קיבוץ. הפתחה היא a.'},
+ ['איך נראית הדמה?','ואו קטנה מעל האות',['קו קטן מעל האות','קו קטן מתחת לאות','עיגול קטן מעל האות'],'דמה = ואו קטנה, ולכן קל לזכור שהיא u.'],
+ ['במילה הזו, איזה סימן יש על האות יא?','סוכון',['פתחה','כסרה','דמה'],'بَيْت: פתחה על הבא וסוכון על היא.','بَيْت'],
+ ['במילה הזו, איזה סימן יש לאות בא?','כסרה',['פתחה','דמה','סוכון'],'بِنْت: כסרה מתחת לבא (bi) וסוכון על הנון.','بِنْت'],
+ ['איזו מהאפשרויות נקראת bu?','بُ',['بَ','بِ','بْ'],'ואו קטנה מעל = דמה = u.'],
+ ['איזו מהאפשרויות נקראת ri?','رِ',['رَ','رُ','زِ'],'רא עם קו מתחת = ri. שימו לב: עם נקודה מעל זו כבר זאי!'],
+ {t:'type',q:'איך קוראים בערבית לסימן שנשמע כמו חיריק (i)?',a:['כסרה','קסרה','כסרא'],e:'כסרה.'},
+]},
+{k:'numbers',name:'מספרים',sub:'מאפס עד עשר, ותאריכים',need:6,frag:'٧',door:'#7b4fa8',
+ witnesses:[['🛒','המוכר במכולת'],['📮','הדוורית'],['⏰','השען']],
+ intro:'השען מציץ מעל המשקפיים: "גם השעה בפתק חשובה. ואצלנו השעון כתוב אחרת."',
+ bank:[
+ {t:'match',q:'התאימו:',items:[['٢','2'],['٣','3'],['٤','4'],['٥','5'],['٦','6']],e:'٢=2, ٣=3, ٤=4, ٥=5, ٦=6. ל־2 יש שן אחת ול־3 יש שתיים.'},
+ {t:'match',q:'התאימו:',items:[['٧','7'],['٨','8'],['٩','9'],['٠','0'],['١٠','10']],e:'٧=7 (פתוח למעלה), ٨=8 (פתוח למטה), ٠=0 הוא רק נקודה.'},
+ ['איזה מספר זה?','6',['7','2','9'],'٦ = 6, סתה. לא להתבלבל עם 7 שלנו!','٦'],
+ ['איזה מספר זה?','5',['0','6','10'],'٥ = 5, ח׳מסה. האפס בערבית הוא נקודה: ٠.','٥'],
+ ['איזה מספר זה?','7',['8','6','4'],'٧ = 7, סבעה. פתוח למעלה.','٧'],
+ ['איזה מספר זה?','8',['7','4','9'],'٨ = 8, תמאניה. פתוח למטה.','٨'],
+ ['איזה מספר זה?','4',['3','6','8'],'٤ = 4, ארבעה.','٤'],
+ {t:'match',q:'התאימו לכל מספר את השם שלו בערבית:',items:[['1','ואחד'],['2','תנין'],['3','תלאתה'],['4','ארבעה'],['5','ח׳מסה']],e:'ואחד, תנין, תלאתה, ארבעה, ח׳מסה.'},
+ {t:'match',q:'התאימו לכל מספר את השם שלו בערבית:',items:[['6','סתה'],['7','סבעה'],['8','תמאניה'],['9','תסעה'],['10','עשרה']],e:'סתה, סבעה, תמאניה, תסעה, עשרה.'},
+ ['איך אומרים אפס בערבית?','צפר',['ואחד','עשרה','סתה'],'٠ = צפר.'],
+ ['איזו ספרה היא "תמאניה"?','٨',['٧','٩','٤'],'תמאניה = 8 = ٨.'],
+ ['איזו ספרה היא "תסעה"?','٩',['٦','٨','٧'],'תסעה = 9 = ٩.'],
+ {t:'pad',q:'כתבו בספרות ערביות: 26',a:'٢٦',e:'26 = ٢٦. בתוך מספר כותבים משמאל לימין, כמו בעברית.'},
+ {t:'pad',q:'כתבו בספרות ערביות: 105',a:'١٠٥',e:'105 = ١٠٥. האפס הוא נקודה, והחמש נראית כמו עיגול.'},
+ {t:'pad',q:'כתבו בספרות ערביות: 748',a:'٧٤٨',e:'748 = ٧٤٨.'},
+ {t:'pad',q:'כתבו בספרות ערביות את התאריך: 16/9/26',a:'١٦/٩/٢٦',e:'כמו במחברת: היום מימין, אחר כך החודש, והשנה משמאל.'},
+ {t:'pad',q:'מחר המבחן! כתבו בספרות ערביות: 23/12/26',a:'٢٣/١٢/٢٦',e:'היום מימין, החודש באמצע והשנה משמאל.'},
+ ['כמה זה?','٧',['٨','٦','٥'],'3 + 4 = 7.','٣ + ٤'],
+ {t:'order',q:'סדרו מהקטן לגדול:',items:['٠','٢','٣','٤','٦','٩'],e:'0, 2, 3, 4, 6, 9.'},
+ {tf:true,q:'הנקודה ٠ היא הספרה חמש.',a:false,e:'לא נכון. הנקודה היא אפס (צפר). חמש נראית כמו עיגול: ٥.'},
+]},
+{k:'words',name:'אוצר מילים',sub:'12 המילים מהמחברת',need:7,frag:'يد',door:'#2f7d4a',
+ witnesses:[['👵','סבתא של ודאד'],['🧔','השכן ממול'],['🧒','הילד מהקומה השנייה']],
+ intro:'סבתא מוזגת תה: "הפתק כתוב במילים פשוטות, חביבי. מי שמכיר אותן, קורא אותו ברגע."',
+ bank:[
+ {t:'match',q:'התאימו לכל מילה את הפירוש:',items:[['دار','בית, דירה, משפחה'],['بنت','בת'],['باب','דלת'],['يد','יד']],e:'دار בית/דירה/משפחה, بنت בת, باب דלת, يد יד.'},
+ {t:'match',q:'התאימו לכל מילה את הפירוש:',items:[['اب','אבא'],['ابي','אבי (אבא שלי)'],['بنتي','הבת שלי'],['اديب','אדיב, מנומס']],e:'י בסוף המילה = שלי: ابي אבא שלי, بنتي הבת שלי.'},
+ {t:'match',q:'התאימו:',items:[['داود','דוד (שם)'],['وداد','ודאד (שם)'],['زار','ביקר ב...'],['بيت','בית']],e:'داود מתחיל בדאל, وداد מתחיל בואו.'},
+ ['מה פירוש המילה?','ביקר ב...',['בית','דלת','יד'],'زار (זאר) = ביקר ב...','زار'],
+ ['מה פירוש המילה?','דלת',['אבא','בית','בת'],'باب (באב) = דלת.','باب'],
+ ['מה פירוש המילה?','הבת שלי',['בת','הבית שלי','אבא שלי'],'بنت = בת, ועם י בסוף: بنتي = הבת שלי.','بنتي'],
+ ['מה פירוש המילה?','אדיב, מנומס',['אבא שלי','דוד (שם)','יד'],'اديب (אדיב) = אדיב, מנומס.','اديب'],
+ ['מה פירוש המילה?','יד',['בת','דלת','דירה'],'يد (יד) = יד.','يد'],
+ ['מה פירוש המילה?','בת',['בית','דלת','הבת שלי'],'بنت עם נון (נקודה מעל) = בת. بيت עם יא (שתי נקודות מתחת) = בית.','بنت'],
+ ['מה פירוש המילה?','בית',['בת','ביקר ב...','אבא'],'بيت עם יא (שתי נקודות מתחת) = בית.','بيت'],
+ ['איך כותבים "אבי" (אבא שלי)?','ابي',['اب','بنتي','باب'],'اب = אבא. מוסיפים יא: ابي = אבי.'],
+ ['איזה שם כתוב כאן?','ודאד',['דוד','אדיב','זאר'],'وداد מתחיל בואו: ודאד. داود מתחיל בדאל: דוד.','وداد'],
+ ['איזה שם כתוב כאן?','דוד',['ודאד','אדיב','זאר'],'داود מתחיל בדאל: דוד. אותן אותיות כמו وداد, בסדר אחר.','داود'],
+ ['אילו שתי מילים שלמדנו פירושן "בית"?','دار  /  بيت',['باب  /  بنت','يد  /  دار','زار  /  بيت'],'دار = בית, דירה, משפחה. بيت = בית.'],
+ {t:'join',q:'בנו את המילה "דלת":',word:'باب',extra:['ت','ن'],e:'باب. שימו לב: בא עם נקודה אחת מתחת, גם בהתחלה וגם בסוף.'},
+ {t:'join',q:'בנו את המילה "אבי" (אבא שלי):',word:'ابي',extra:['ن','ت'],e:'ابي: אליף לא מתחברת הלאה, ואז בא מחוברת ליא.'},
+ {t:'join',q:'בנו את השם "דוד":',word:'داود',extra:['ذ','ر'],e:'داود: דאל, אליף, ואו, דאל. אף אות לא מחוברת.'},
+ {t:'join',q:'בנו את המילה "אדיב, מנומס":',word:'اديب',extra:['ن','ذ'],e:'اديب: אליף ודאל לא מתחברות, אחר כך יא ובא מחוברות.'},
+ {t:'join',q:'בנו את המילה "יד":',word:'يد',extra:['ب','ذ'],e:'يد: יא מתחברת לדאל.'},
+ ['מה פירוש המשפט?','אבי ביקר בבית של דוד',['דוד ביקר בבית של אבי','אבי ביקר אצל הבת של דוד','הבת שלי ביקרה את דוד'],'زار ביקר, ابي אבי, دار בית, داود דוד.','زار ابي دار داود'],
+ ['מה פירוש הצירוף?','הדלת של הבית',['היד של הבת','הבת של אבא','הבית של דוד'],'باب דלת, بيت בית.','باب بيت'],
+]},
+{k:'islam',name:'חמשת עמודי האסלאם',sub:'עדות, תפילה, צדקה, צום, עלייה לרגל',need:6,frag:'🌙',door:'#0f6e77',
+ witnesses:[['🧭','המדריך של העיר'],['🧕','המורה מבית הספר'],['👵','סבתא של ודאד']],
+ intro:'המדריך מצביע על הסהר שמעל הגגות: "כדי להבין למה מישהו בא דווקא הערב, צריך להכיר את החגים."',
+ bank:[
+ {t:'multi',q:'סמנו את חמשת עמודי האסלאם:',yes:['עדות','תפילה','צדקה','צום','עלייה לרגל'],no:['הדלקת נרות','ציור על קירות'],e:'עדות, תפילה, צדקה, צום ועלייה לרגל.'},
+ {t:'match',q:'התאימו לכל עמוד את התוכן שלו:',items:[['עדות','הודאה באמונה'],['תפילה','חמש פעמים ביום'],['צדקה','תרומה לנזקקים'],['צום','בחודש הרמדאן'],['עלייה לרגל','למכה, פעם בחיים']],e:'זו הטבלה שכדאי לזכור בעל פה.'},
+ ['איזה עמוד הוא היסוד החשוב ביותר של המוסלמים, לפי הדף?','העדות',['התפילה','הצום','העלייה לרגל'],'כתוב בדף: העדות (ההודאה באמונה) היא היסוד החשוב ביותר.'],
+ ['השלימו את משפט העדות: "אין אלוהים מבלעדי אללה, ו..."','מוחמד הוא שליחו',['מכה היא עירו','הקוראן הוא ספרו','הרמדאן הוא חודשו'],'"אין אלוהים מבלעדי אללה, ומוחמד הוא שליחו".'],
+ ['כמה פעמים ביום מתפלל מוסלמי?','חמש',['שלוש','שבע','פעם אחת'],'חמש פעמים ביום, בזמנים קבועים פחות או יותר.'],
+ {t:'order',q:'סדרו את חמש התפילות לפי סדר היום:',items:['לפני עלות השחר','בצהריים','בזמן המנחה','בערב','בתחילת הלילה'],e:'לפני עלות השחר, בצהריים, בזמן המנחה, בערב, בתחילת הלילה.'},
+ ['על אילו פסוקים חוזר המתפלל?','הפאתיחה',['הזכאת','הרמדאן','החאג׳'],'המתפלל חוזר על פסוקי "הפאתיחה".'],
+ ['איך נקראת הצדקה בערבית?','זכאת',['פאתיחה','חאג׳','עיד'],'הצדקה הזאת נקראת "זכאת".'],
+ {t:'multi',q:'במי תומכים בכספי הצדקה, לפי הדף?',yes:['עניים','יתומים','אלמנות','לעיתים גם אסירים ושבויים'],no:['סוחרים עשירים','מלכים'],e:'במוסלמים הנצרכים: עניים, יתומים, אלמנות, ולעיתים אף אסירים ושבויים.'},
+ ['למה צמים דווקא בחודש הרמדאן?','לפי המסורת, בחודש זה נמסר הקוראן למוחמד',['לפי המסורת, בחודש זה נולד מוחמד','כי זה החודש הקר בשנה','כי בחודש זה עולים כולם למכה'],'על פי המסורת המוסלמית הקוראן נמסר למוחמד בחודש הרמדאן.'],
+ ['ממתי ועד מתי צמים ברמדאן?','מעלות השחר עד שקיעת החמה',['משקיעת החמה עד עלות השחר','מהצהריים עד חצות','יממה שלמה, 24 שעות'],'בכל אחד מימי החודש, מעלות השחר ועד שקיעת החמה.'],
+ {t:'match',q:'התאימו לכל חג את המשמעות שלו:',items:[['עיד אל־פיטר','חג הפסקת הצום'],['עיד אל־אדחא','חג הקורבן']],e:'עיד אל־פיטר בסוף הרמדאן. עיד אל־אדחא קשור לעלייה לרגל.'},
+ ['איזה חג חוגגים בסיום חודש הצום?','עיד אל־פיטר',['עיד אל־אדחא','הפאתיחה','הזכאת'],'עיד אל־פיטר הוא חג הפסקת הצום.'],
+ ['כמה פעמים חייב מוסלמי לעלות לרגל למכה?','לפחות פעם אחת בחייו',['פעם בשנה','חמש פעמים בחייו','בכל רמדאן'],'לפחות פעם אחת בחייו.'],
+ {tf:true,q:'חובת העלייה לרגל חלה רק על גברים.',a:false,e:'לא נכון. זו חובתם של הגברים וגם של הנשים.'},
+ ['איזה תואר מוסיף לשמו מי שעלה לרגל?','חאג׳',['סוכון','עיד','זכאת'],'הוא מוסיף לשמו את התואר "חאג׳" וחובש מצנפת מיוחדת.'],
+ {tf:true,q:'גם מי שעדיין לא עלה לרגל חוגג את חג הקורבן עם משפחתו.',a:true,e:'נכון. גם העולים לרגל וגם אלה שעדיין לא זכו לעלות חוגגים את עיד אל־אדחא.'},
+ {t:'type',q:'לאיזו עיר עולים לרגל?',a:['מכה','למכה','mecca'],e:'למכה.'},
+ {t:'write',q:'בחרו שני עמודים מתוך חמשת עמודי האסלאם והסבירו כל אחד במשפט.',keys:[{l:'עדות: אין אלוהים מבלעדי אללה, ומוחמד שליחו',k:['עדות','מבלעדי','שליחו']},{l:'תפילה: חמש פעמים ביום',k:['תפיל','להתפלל','מתפלל','פאתיחה']},{l:'צדקה: תרומה לנזקקים, זכאת',k:['צדקה','זכאת','תרומה','לתרום']},{l:'צום: בחודש הרמדאן',k:['צום','צמים','רמדאן','רמאדן','לצום']},{l:'עלייה לרגל: למכה, לפחות פעם בחיים',k:['לרגל','מכה','חאג']}],need:2,model:'תפילה: כל מוסלמי צריך להתפלל חמש פעמים ביום. צום: בחודש הרמדאן צמים מעלות השחר עד שקיעת החמה.',e:'במבחן כדאי לכתוב את שם העמוד ואז פרט אחד או שניים מהדף.'},
+]},
+{k:'final',name:'הבית של ודאד',sub:'המבחן הגדול: כל הנושאים',need:10,final:true,door:'#123b43',
+ witnesses:[['👩','ודאד']],
+ intro:'ודאד פותחת את הדלת: "כל חלקי הפתק אצלך. עכשיו נראה אם הכול נקרא נכון."',
+ bank:[
+ {t:'join',q:'בנו את השם "ודאד":',word:'وداد',extra:['ر','ذ'],e:'وداد: ואו, דאל, אליף, דאל.'},
+ ['מה ההבדל בין שתי המילים?','הראשונה בת, השנייה בית',['הראשונה בית, השנייה בת','שתיהן בית','שתיהן בת'],'بنت עם נון = בת. بيت עם יא = בית. רק הנקודות משתנות!','بنت  ,  بيت'],
+ {t:'pad',q:'כתבו בספרות ערביות: 28 (מספר האותיות בערבית)',a:'٢٨',e:'28 = ٢٨.'},
+ ['איך קוראים את המילה הזו?','bint',['bayt','bab','bunt'],'כסרה מתחת לבא = bi, סוכון על הנון = n, ואז תא.','بِنْت'],
+]}
+];
+/* ===== גיליון החומר: כל מה שבמחברת, במקום אחד ===== */
+const VOC=[['دار','דאר','בית / משפחה / דירה'],['بنت','בנת','בת'],['بنتي','בנתי','הבת שלי'],['زار','זאר','ביקר ב...'],['باب','באב','דלת'],['بيت','בית','בית'],['داود','דאוד','דוד (שם)'],['وداد','ודאד','ודאד (שם)'],['اب','אב','אבא'],['ابي','אבי','אבי'],['اديب','אדיב','אדיב, מנומס'],['يد','יד','יד']];
+const NUM=[['٠','צפר','0'],['١','ואחד','1'],['٢','תנין','2'],['٣','תלאתה','3'],['٤','ארבעה','4'],['٥','ח׳מסה','5'],['٦','סתה','6'],['٧','סבעה','7'],['٨','תמאניה','8'],['٩','תסעה','9'],['١٠','עשרה','10']];
+const DOD=[['د','דאל','שליש שורה'],['و','ואו','מתחת לשורה'],['ذ','ד׳אל','שליש שורה'],['ا','אליף','שורה שלמה'],['ر','רא','מתחת לשורה'],['ز','זאי','מתחת לשורה']];
+const BNT=[['ب','בא','בור','נקודה אחת מתחת'],['ن','נון','נורה','נקודה אחת מעל'],['ت','תא','תקרה','שתי נקודות מעל'],['ي','יא','ים','שתי נקודות מתחת']];
+const VOW=[['بَ','פתחה','פתח','a','קו קטן מעל'],['بِ','כסרה','חיריק','i','קו קטן מתחת'],['بُ','דמה','קיבוץ','u','ואו קטנה מעל'],['بْ','סוכון','שווא','חסר תנועה','עיגול קטן מעל']];
+const PIL=[
+['עדות','ההודאה באמונה',['היסוד החשוב ביותר של המוסלמים.','המאמין חוזר על המשפט: "אין אלוהים מבלעדי אללה, ומוחמד הוא שליחו".']],
+['תפילה','חמש פעמים ביום',['בזמנים קבועים פחות או יותר: לפני עלות השחר, בצהריים, בזמן המנחה, בערב ובתחילת הלילה.','המתפלל חוזר על פסוקי "הפאתיחה".']],
+['צדקה','זכאת',['הקוראן מחייב כל מוסלמי לתרום כדי לתמוך במוסלמים הנצרכים: עניים, יתומים, אלמנות, ולעיתים אף אסירים ושבויים.']],
+['צום','חודש הרמדאן',['לפי המסורת, בחודש זה נמסר הקוראן למוחמד.','צמים בכל אחד מימי החודש, מעלות השחר ועד שקיעת החמה.','בסיום חוגגים את "עיד אל־פיטר", חג הפסקת הצום.']],
+['עלייה לרגל','למכה',['חובה לפחות פעם אחת בחיים, לגברים וגם לנשים.','מי שעלה מוסיף לשמו את התואר "חאג׳" וחובש מצנפת מיוחדת.','העולים, וגם מי שעוד לא זכה לעלות, חוגגים עם המשפחה את חג הקורבן, "עיד אל־אדחא".']]];
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CK={};CASES.forEach(c=>CK[c.k]=c);
+const MAIN=CASES.filter(c=>!c.final);
+/* ================= storage ================= */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const save=Object.assign({name:'',cases:{},nb:{},sound:true,introSeen:false,solved:false},LS.get('arabic_save',{}));
+function persist(){LS.set('arabic_save',save)}
+const log=LS.get('arabic_log',{sessions:{}});if(!log.sessions)log.sessions={};
+function newSession(){return{id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),game:'arabic',player:save.name||'',start:Date.now(),last:Date.now(),answers:[],battles:[],ver:1}}
+let session=newSession();
+function touchSession(){session.player=save.name;session.last=Date.now();log.sessions[session.id]=session;LS.set('arabic_log',log);syncSoon()}
+function recAnswer(a){if(session.answers.length>=700)session=newSession();session.answers.push(a);touchSession()}
+function recBattle(b){session.battles.push(b);touchSession()}
+
+/* ================= cloud (Firebase on the web, artifact db inside Claude) ================= */
+const FIREBASE_CONFIG={apiKey:"AIzaSyDK2xEKqsi3PGfTWXQjVzlT_krxb5i8M3M",authDomain:"zavitale.firebaseapp.com",projectId:"zavitale",storageBucket:"zavitale.firebasestorage.app",messagingSenderId:"845240579650",appId:"1:845240579650:web:5b7862e14c1db9af649fdb"};
+let db=null,backend='none',fbAuth=null;const cloud={writable:true,inflight:false,dirty:false,timer:null};
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
+async function initFirebase(){const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(B+'firebase-app-compat.js');await loadScript(B+'firebase-auth-compat.js');await loadScript(B+'firebase-firestore-compat.js');
+  firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();await new Promise(r=>{const u=fbAuth.onAuthStateChanged(()=>{u();r()})});
+  if(!fbAuth.currentUser)await fbAuth.signInAnonymously();return firebase.firestore()}
+(async()=>{try{const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+  if(!inClaude&&location.protocol.startsWith('http')){db=await initFirebase();backend='firebase'}else if(inClaude){db=await window.claude.use('db');backend=db?'claude':'none'}}catch(e){db=null;backend='none'}
+  if(db&&session.answers.length)syncSoon();if(location.hash==='#parents')openParent()})();
+function syncSoon(){if(!db||!cloud.writable)return;clearTimeout(cloud.timer);cloud.timer=setTimeout(syncNow,1500)}
+async function syncNow(){if(!db||!cloud.writable||!session.answers.length)return;if(cloud.inflight){cloud.dirty=true;return}cloud.inflight=true;
+  try{if(backend==='firebase'){if(!fbAuth.currentUser)await fbAuth.signInAnonymously();session.uid=fbAuth.currentUser.uid}
+    await db.collection('sessions').doc(session.id).set(JSON.parse(JSON.stringify(session)))}
+  catch(e){const c=e&&e.code;if(c==='unavailable'||c==='resource_exhausted'||c==='resource-exhausted'||c==='deadline-exceeded')setTimeout(syncSoon,3000+Math.random()*3000);else cloud.writable=false}
+  finally{cloud.inflight=false;if(cloud.dirty){cloud.dirty=false;syncSoon()}}}
+addEventListener('pagehide',()=>{if(db&&cloud.writable)syncNow()});
+
+/* ================= audio ================= */
+let AC=null,master=null,noiseBuf=null,wantSong=null,songT=null,songName=null,songGain=null;
+function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return}
+  try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=save.sound?1:0;master.connect(AC.destination);
+    noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    if(wantSong){const w=wantSong;wantSong=null;playSong(w)}}catch(e){AC=null}}
+addEventListener('pointerdown',audioInit,true);addEventListener('keydown',audioInit,true);
+const now=()=>AC?AC.currentTime:0;
+function tone(f,t,dur,type,vol,dest,slide){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dur+0.05)}
+function noise(t,dur,vol,hp,lp,dest){if(!AC)return;const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp||800;const f2=AC.createBiquadFilter();f2.type='lowpass';f2.frequency.value=lp||12000;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(f2);f2.connect(g);g.connect(dest||master);s.start(t);s.stop(t+dur+.05)}
+const NOTE={C:0,'C#':1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,Bb:10,B:11};
+const fq=n=>{const m=n.match(/^([A-G][#b]?)(\d)$/);return 440*Math.pow(2,(12*(+m[2]+1)+NOTE[m[1]]-69)/12)};
+const SFX={
+  page(){const t=now();tone(587,t,0.16,'sine',0.06);tone(880,t+0.045,0.2,'sine',0.045)},
+  ok(){const t=now();[659,880,1319].forEach((f,i)=>tone(f,t+i*0.07,0.5,'triangle',0.12))},
+  bad(){const t=now();tone(110,t,0.4,'sine',0.4,null,60);noise(t+0.05,0.5,0.08,300,1500)},
+  candle(){const t=now();noise(t,0.6,0.15,2000,8000)},
+  stamp(){const t=now();tone(90,t,0.25,'sine',0.6,null,40);noise(t,0.12,0.3,200,3000);[523,659,784,1047].forEach((f,i)=>tone(f,t+0.3+i*0.1,0.6,'triangle',0.1))},
+  click(){tone(784,now(),0.12,'sine',0.05)},
+  gavel(){const t=now();[0,0.25].forEach(d=>{tone(140,t+d,0.18,'sine',0.6,null,60);noise(t+d,0.08,0.3,300,4000)})}
+};
+const SONGS={ // סולם חיג׳אז
+  board:{bpm:76,tracks:[{w:'triangle',v:.08,n:'D4 - Eb4 F#4 G4 - F#4 Eb4 D4 - - - A3 - D4 - Eb4 - F#4 G4 A4 - G4 F#4 Eb4 - D4 - - - - -'},{w:'sine',v:.12,n:'D2 - - - A2 - - - D2 - - - A2 - - - C2 - - - G2 - - - D2 - - - A2 - - -'}]},
+  case:{bpm:92,tracks:[{w:'triangle',v:.06,n:'A4 - G4 F#4 G4 - - - F#4 - Eb4 D4 Eb4 - - - D4 Eb4 F#4 - G4 - A4 - Bb4 A4 G4 F#4 G4 - - -'},{w:'sine',v:.12,n:'D2 - - D2 A2 - - - D2 - - D2 A2 - - - G2 - - G2 D2 - - - D2 - - D2 A2 - - -'}]},
+  win:{bpm:150,once:true,tracks:[{w:'triangle',v:.12,n:'D4 F#4 A4 D5 - - A4 D5 - - - -'},{w:'sine',v:.15,n:'D3 - A3 - D4 - - - - - - -'}]}
+};
+function parseT(str){const t=str.trim().split(/\s+/);const by={};let cur=null;t.forEach((x,i)=>{if(x==='-'){if(cur)cur.len++}else if(x==='.'){cur=null}else{cur={len:1,f:fq(x)};by[i]=cur}});return{by,len:t.length}}
+function playSong(name){if(!AC){wantSong=name;return}if(songName===name)return;stopSong();const S=SONGS[name];if(!S)return;
+  const P=S.tracks.map(t=>parseT(t.n));const g=AC.createGain();g.gain.value=.7;g.connect(master);songGain=g;songName=name;let step=0,t=AC.currentTime+0.1;const spb=60/S.bpm/2;const total=Math.max(...P.map(p=>p.len));
+  songT=setInterval(()=>{while(t<AC.currentTime+0.2){if(S.once&&step>=total){clearInterval(songT);songT=null;songName=null;return}
+    P.forEach((p,i)=>{const e=p.by[step%p.len];if(e)tone(e.f,t,e.len*spb*1.1,S.tracks[i].w,S.tracks[i].v,g)});step++;t+=spb}},40)}
+function stopSong(){if(songT)clearInterval(songT);songT=null;songName=null;wantSong=null;if(songGain&&AC){const g=songGain;g.gain.setTargetAtTime(0,AC.currentTime,0.1);setTimeout(()=>{try{g.disconnect()}catch(e){}},800)}songGain=null}
+function setSound(on){save.sound=on;persist();if(master)master.gain.value=on?1:0;renderTop()}
+/* ================= questions ================= */
+const AR='[\\u0600-\\u06FF\\u200C\\u200D\\u200F]';
+const arRe=new RegExp(`${AR}+(?:[ \\/]*${AR}+)*`,'g'),arOnly=new RegExp(`^(?:${AR}|[ \\/])+$`);
+// בתאריך ערבי היום מימין והשנה משמאל: RLM סביב הלוכסן
+const dateAr=s=>s.replace(/\//g,'\u200F/\u200F');
+// בריחת HTML ועטיפת כל רצף ערבי בגופן הנכון
+const fx=s=>esc(s).replace(arRe,m=>`<bdi class="ar" lang="ar" dir="rtl">${/[٠-٩]\/[٠-٩]/.test(m)?dateAr(m):m}</bdi>`);
+function mkQ(k,item,idx){const id=k+':'+idx;
+  if(item.t){const q={id,k,t:item.t,q:item.q,e:item.e,raw:item};
+    q.ansText=item.t==='match'?item.items.map(([l,r])=>l+' – '+r).join(' · '):item.t==='order'?item.items.join(' , '):item.t==='multi'?item.yes.join(' , '):item.t==='type'?item.a[0]:item.t==='join'?item.word:item.t==='pad'?item.a:item.model;
+    return q}
+  if(item.tf)return{id,k,tf:true,q:item.q,opts:['נכון','לא נכון'],ans:item.a?0:1,ansText:item.a?'נכון':'לא נכון',e:item.e};
+  const opts=shuffle([item[1],...item[2]]);return{id,k,q:item[0],big:item[4],opts,ans:opts.indexOf(item[1]),ansText:item[1],e:item[3]}}
+function allQ(k){return CK[k].bank.map((it,i)=>mkQ(k,it,i))}
+function qById(id){const [k,i]=id.split(':');const it=CK[k]&&CK[k].bank[+i];return it?mkQ(k,it,+i):null}
+
+/* ================= UI helpers ================= */
+const view=$('#view');let keyHandler=null;
+addEventListener('keydown',e=>{if($('#parent').classList.contains('on')){if(e.key==='Escape')closeParent();return}if($('#ov').classList.contains('on')){if(e.key==='Escape')closeOv();return}
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(a&&a.tagName==='BUTTON'&&e.key==='Enter')return;if(keyHandler)keyHandler(e)});
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)}
+const lampSvg=`<svg viewBox="0 0 28 40" aria-hidden="true"><path d="M14 0v6" stroke="#fff6dd" stroke-width="2"/><path d="M7 12q7-10 14 0z" fill="#d98a1c"/><path d="M6 12h16l3 9-5 11H8L3 21z" fill="#ffd15c" stroke="#d98a1c" stroke-width="2"/><path d="M14 12v20M9 13l-1 18M19 13l1 18" stroke="#c2334d" stroke-width="1.6"/><path d="M8 33h12l2 5H6z" fill="#d98a1c"/></svg>`;
+function renderTop(){$('#top').innerHTML=`<span class="t">מי דפק בדלת של ודאד?</span>${save.name?'<button class="ib" id="tbB">לסמטה</button>':''}<button class="ib" id="tbS">כל החומר</button><button class="ib" id="tbW">סדנת כתיבה</button>${save.name?'<button class="ib" id="tbN">הפנקס שלי</button>':''}<button class="ib" id="tbSnd" aria-label="צליל">${save.sound?'🔊':'🔇'}</button>`;
+  $('#tbSnd').onclick=()=>{audioInit();setSound(!save.sound)};$('#tbS').onclick=openStudy;$('#tbW').onclick=()=>openWrite();
+  if(save.name){$('#tbB').onclick=()=>{SFX.page();goBoard()};$('#tbN').onclick=openNotebook}}
+function setView(html){view.innerHTML=html;window.scrollTo({top:0})}
+/* הקראה: רק אם יש במכשיר קול ערבי */
+let arVoice=null;const canSpeak='speechSynthesis' in window;
+function findVoice(){try{arVoice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}}
+if(canSpeak){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.voice=arVoice;u.lang=arVoice.lang;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ================= title / name / intro ================= */
+const SCENE=`<svg viewBox="0 0 900 400" role="img" aria-label="סמטה בלילה: דלת כחולה, טביעת יד, פנס וקופסת עוגיות">
+<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd15c" stop-opacity="0"/></radialGradient></defs><rect width="900" height="400" fill="#072d36"/><path d="M118 52a34 34 0 1 0 30 50 28 28 0 1 1-30-50z" fill="#ffe9ad"/>
+<g fill="#fff6dd"><circle cx="60" cy="130" r="2"/><circle cx="210" cy="40" r="2.4"/><circle cx="790" cy="50" r="2.4"/><circle cx="850" cy="110" r="2"/><circle cx="700" cy="28" r="1.8"/><circle cx="30" cy="40" r="1.8"/></g>
+<path d="M0 190h90v-40h70v26h60v224H0zM680 176h70v-34h84v50h66v208H680z" fill="#0f5663"/><g fill="#ffd15c"><path d="M40 250v-22a12 12 0 0 1 24 0v22zM790 240v-22a12 12 0 0 1 24 0v22z"/></g>
+<path d="M220 62h460v338H220z" fill="#e3c891"/><path d="M220 62h460v14H220z" fill="#c9a866"/>
+<g stroke="#cfb279" stroke-width="2"><path d="M220 130h460M220 190h460M220 250h460M220 310h460M290 76v54M600 76v54M260 130v60M640 130v60M300 190v60M610 190v60M255 250v60M645 250v60M300 310v60M605 310v60"/></g>
+<circle cx="572" cy="200" r="175" fill="url(#lg)" class="glow"/>
+<path d="M345 400V222a105 105 0 0 1 210 0v178z" fill="#fbf1da"/><path d="M361 400V224a89 89 0 0 1 178 0v176z" fill="#1f63b5"/><path d="M450 135v265" stroke="#164a8a" stroke-width="4"/>
+<g fill="none" stroke="#6ea3e0" stroke-width="3"><path d="M376 388V250h60v138zM464 388V250h60v138zM378 236a72 72 0 0 1 58-84v84zM522 236a72 72 0 0 0-58-84v84z"/></g>
+<circle cx="440" cy="298" r="6" fill="#ffd15c"/><circle cx="460" cy="298" r="6" fill="#ffd15c"/>
+<g fill="#fffdf5" opacity=".92" transform="translate(494 300) rotate(8)"><ellipse cx="0" cy="12" rx="14" ry="16"/><rect x="-14" y="-24" width="7" height="30" rx="3.5"/><rect x="-5.500" y="-30" width="7" height="34" rx="3.500"/><rect x="3" y="-27" width="7" height="32" rx="3.500"/><rect x="11" y="-17" width="6" height="26" rx="3" transform="rotate(14 14 0)"/><rect x="-25" y="-4" width="7" height="24" rx="3.500" transform="rotate(-42 -20 8)"/></g>
+<rect x="404" y="80" width="92" height="40" rx="5" fill="#fff" stroke="#1f63b5" stroke-width="4"/><text x="450" y="109" text-anchor="middle" font-family="'Noto Naskh Arabic',serif" font-weight="700" font-size="28" fill="#1f63b5">باب</text>
+<path d="M572 76v54" stroke="#4a3a18" stroke-width="3"/><g transform="translate(544 122) scale(2)"><path d="M7 12q7-10 14 0z" fill="#8a4b00"/><path d="M6 12h16l3 9-5 11H8L3 21z" fill="#ffe08a" stroke="#8a4b00" stroke-width="2"/><path d="M14 12v20M9 13l-1 18M19 13l1 18" stroke="#c2334d" stroke-width="1.500"/><path d="M8 33h12l2 5H6z" fill="#8a4b00"/></g>
+<g><rect x="272" y="352" width="78" height="40" rx="5" fill="#c2334d"/><rect x="266" y="342" width="90" height="16" rx="5" fill="#e0536b"/><path d="M311 342v50" stroke="#ffd15c" stroke-width="8"/><path d="M311 342q-26-24-28-4 4 10 28 4 26-24 28-4-4 10-28 4" fill="#ffd15c"/></g>
+<path d="M560 384l44-9 10 16-46 6z" fill="#fffdf5"/><rect y="392" width="900" height="8" fill="#4a3a18"/></svg>`;
+function goTitle(){keyHandler=e=>{if(e.key==='Enter')$('#bS').click()};renderTop();playSong('board');
+  setView(`<div class="hero">${SCENE}<h1>מי דפק בדלת של ודאד?</h1><p>קופסת עוגיות, טביעת יד על הדלת ופתק קרוע בערבית. כדי לפתור את התעלומה צריך לדעת לקרוא אותו.</p>
+  <div class="row c"><button class="btn" id="bS">${save.name?'להמשיך, '+esc(save.name):'להתחיל לחקור'}</button><button class="btn line" id="bM">לעבור על החומר</button></div></div>`);
+  $('#bM').onclick=openStudy;$('#bS').onclick=()=>{audioInit();SFX.page();if(!save.name)goName();else if(!save.introSeen)goIntro();else goBoard()}}
+function goName(){keyHandler=null;setView(`<div class="paper center"><h2>איך קוראים לבלש?</h2><input class="tin" id="nm" maxlength="14" aria-label="שם" placeholder="השם שלך" autocomplete="off" style="max-width:320px;text-align:center;font-size:24px"><div class="row c"><button class="btn" id="ok">זה אני</button></div></div>`);
+  const n=$('#nm');n.focus();const go=()=>{const v=n.value.trim();if(!v){toast('צריך לכתוב שם');return}save.name=v;persist();SFX.ok();renderTop();goIntro()};$('#ok').onclick=go;n.onkeydown=e=>{if(e.key==='Enter')go()}}
+function goIntro(){setView(`<div class="paper"><h2 style="margin-top:0">ערב אחד בסמטה</h2>
+  <p>ודאד חזרה הביתה ומצאה ליד הדלת קופסת עוגיות מעמול חמות. על הדלת טביעת יד מאבקת סוכר, ועל הרצפה פתק קרוע לשבעה חלקים. הכול בערבית.</p>
+  <p>השכנים בסמטה מצאו את החלקים. כל שכן ייתן לך חלק אחד, אבל רק אם תוכיח שלמדת.</p>
+  <ul><li><b>שבע דלתות</b>, כל אחת נושא מהמבחן. אפשר לפתוח בכל סדר.</li><li>כל תשובה נכונה היא <b>אריח</b>. כל טעות מכבה <b>פנס</b>, ויש שלושה.</li><li>בסוף קוראים את הפתק ומגלים מי דפק בדלת.</li></ul>
+  <div class="row"><button class="btn" id="go">לסמטה</button></div></div>`);
+  $('#go').onclick=()=>{save.introSeen=true;persist();SFX.page();goBoard()};keyHandler=e=>{if(e.key==='Enter')$('#go').click()}}
+
+/* ================= board ================= */
+const AD='٠١٢٣٤٥٦٧٨٩';const opened=k=>!!save.cases[k];
+const stars=k=>{const s=(save.cases[k]||{}).stars||0;return '★'.repeat(s)+'☆'.repeat(3-s)};
+function noteHtml(t){return `<div class="pnote"><h3>${t}</h3><div class="slots">${MAIN.map(c=>opened(c.k)?`<div class="slot">${c.frag}</div>`:'<div class="slot off">?</div>').join('')}</div></div>`}
+function goBoard(){keyHandler=null;renderTop();playSong('board');const n=MAIN.filter(c=>opened(c.k)).length;
+  setView(`${noteHtml(n===7?'הפתק שלם! עכשיו לבית של ודאד':`הפתק הקרוע: ${n} מתוך 7 חלקים`)}
+  <div class="alley"><h2>הסמטה</h2><p>בחרו דלת. מי שרוצה לרענן קודם, הכול נמצא ב"כל החומר".</p><div class="doors">${CASES.map((c,i)=>`<button class="door ${opened(c.k)?'open':''}" data-k="${c.k}" style="--d:${c.door}"><span class="plate">${AD[i+1]}</span><span class="leaf"><b>${opened(c.k)&&c.frag?`<span class="fr">${c.frag}</span>`:''}${esc(c.name)}</b></span><span class="sub">${esc(c.sub)}<i>${stars(c.k)}</i></span></button>`).join('')}</div></div>
+  <div class="row c">${save.solved?'<button class="btn" id="bC">התעודה שלי</button>':''}<button class="btn lamp" id="b1">כל החומר למבחן</button><button class="btn line" id="b2">סדנת כתיבה</button></div>`);
+  $$('.door').forEach(b=>b.onclick=()=>{audioInit();SFX.page();startCase(b.dataset.k)});$('#b1').onclick=openStudy;$('#b2').onclick=()=>openWrite();if($('#bC'))$('#bC').onclick=openCert}
+
+/* ================= case ================= */
+let C=null;
+const KS={rules:'s0',dod:'s1',bnt:'s2',vowels:'s3',numbers:'s4',words:'s5',islam:'s6'};
+function startCase(k){const cs=CK[k];C={k,cs,queue:mkPool(k),evidence:0,candles:3,lost:0,start:Date.now(),c:0,w:0};playSong('case');
+  const miss=cs.final?MAIN.filter(c=>!opened(c.k)).length:0;
+  setView(`<div class="paper"><h2 style="margin-top:0">${esc(cs.name)}</h2><p style="font-size:19px">${esc(cs.intro)}</p>
+  ${miss?`<p><b>עוד חסרים ${miss} חלקים מהפתק.</b> אפשר להתאמן כאן כבר עכשיו, אבל את התעלומה פותרים רק כשהפתק שלם.</p>`:''}
+  <p class="mut">צריך ${cs.need} אריחים. שלוש טעויות והפנסים כבים.</p><div class="row"><button class="btn" id="go">לדפוק בדלת</button>${cs.final?'':'<button class="btn line" id="rd">קודם לקרוא את החומר</button>'}<button class="btn line" id="bk">חזרה לסמטה</button></div></div>`);
+  $('#go').onclick=()=>{SFX.gavel();nextQ()};$('#bk').onclick=goBoard;if($('#rd'))$('#rd').onclick=()=>openStudy(KS[k]);keyHandler=e=>{if(e.key==='Enter')$('#go').click()}}
+function mkPool(k){const cs=CK[k];
+  if(cs.final){// שאלה מכל נושא בתורו, כדי שהמבחן יכסה הכול
+    const per=[...MAIN.map(c=>c.k),'final'].map(x=>shuffle(allQ(x)));const out=[];for(let r=0;r<5;r++)shuffle(per).forEach(p=>{if(p[r])out.push(p[r])});return out}
+  const h=shuffle(allQ(k).filter(q=>q.t)),e=shuffle(allQ(k).filter(q=>!q.t)),out=[];while(h.length||e.length){[e.shift(),h.shift()].forEach(q=>q&&out.push(q))}return out}
+const meters=()=>`<div class="chead" id="mt"><h2>${esc(C.cs.name)}</h2><span class="ev" aria-label="אריחים">${Array.from({length:C.cs.need},(_,i)=>`<i class="${i<C.evidence?'on':''}"></i>`).join('')}</span><span class="lamps" aria-label="פנסים דולקים: ${C.candles}">${[0,1,2].map(i=>`<span class="${i>=C.candles?'out':''}">${lampSvg}</span>`).join('')}</span></div>`;
+const TLAB={match:'התאמה',order:'סידור',multi:'כל התשובות הנכונות',type:'השלמה',write:'תשובה במילים',join:'בניית מילה',pad:'ספרות ערביות'};
+function shell(q,body){const w=pick((C.cs.final?CK[q.k]:C.cs).witnesses);
+  setView(`${meters()}<div class="paper" id="qc"><div class="wit"><span>${w[0]}</span>${esc(w[1])}${C.cs.final&&q.k!=='final'?' · '+esc(CK[q.k].name):''}${q.t||q.tf?`<em class="tag" style="font-style:normal">${q.tf?'נכון או לא נכון':TLAB[q.t]}</em>`:''}</div>
+  <div class="qt">${fx(q.q)}</div>${q.big?`<div class="bigar ${q.big.replace(/[\u064B-\u0652\u200D]/g,'').length>9?'long':''}" lang="ar" dir="rtl">${esc(q.big)}</div>`:''}${body}<div id="fb"></div></div>`)}
+function nextQ(){
+  if(C.evidence>=C.cs.need)return caseClosed();if(C.candles<=0)return caseFailed();
+  if(!C.queue.length)C.queue=mkPool(C.k);const q=C.queue.shift(),t0=Date.now();if(q.t)return special(q,t0);
+  const ar=q.opts.every(o=>arOnly.test(o));
+  shell(q,`<div class="opts ${ar||q.opts.every(o=>o.length<16)?'two':''}">${q.opts.map((o,i)=>`<button class="opt ${ar?'aro':''}" data-i="${i}"><span class="k">${i+1}</span><span>${fx(o)}</span></button>`).join('')}</div>`);
+  let done=false;const answer=i=>{if(done)return;done=true;const ok=i===q.ans,els=$$('.opt');els.forEach(b=>b.disabled=true);els[q.ans].classList.add('good');if(!ok)els[i].classList.add('bad');settle(q,ok,q.opts[i],t0,ok?'':`התשובה הנכונה: <b>${fx(q.opts[q.ans])}</b><br>`)};
+  $$('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));keyHandler=e=>{if(/^[1-4]$/.test(e.key)&&+e.key<=q.opts.length)answer(+e.key-1)}}
+function settle(q,ok,given,t0,extra){
+  recAnswer({t:Date.now(),k:q.k,fin:C.cs.final||undefined,q:q.q+(q.big?' '+q.big:''),a:given,c:q.ansText,ok,ms:Date.now()-t0});
+  const nb=save.nb[q.k]=save.nb[q.k]||[];if(!nb.includes(q.id))nb.push(q.id);save.miss=save.miss||{};if(!ok)save.miss[q.id]=1;else delete save.miss[q.id];persist();
+  const fb=$('#fb');
+  if(ok){C.evidence++;C.c++;SFX.ok()}else{C.candles--;C.lost++;C.w++;SFX.bad();$('#qc').classList.add('shake');const[k,i]=q.id.split(':');C.queue.splice(Math.min(2,C.queue.length),0,mkQ(k,CK[k].bank[+i],+i))}
+  fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`<b class="h">${ok?pick(['נכון! אריח נוסף','יפה, קיבלת אריח','בדיוק!']):'לא בדיוק. פנס אחד כבה'}</b>${extra||''}${fx(q.e)}<div class="row"><button class="btn" id="nx">המשך</button></div>`;
+  $('#mt').outerHTML=meters();$('#nx').onclick=()=>{SFX.page();nextQ()};$('#nx').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'});keyHandler=e=>{if(e.key==='Enter')$('#nx').click()}}
+const normH=s=>String(s).replace(/[\u0591-\u05C7]/g,'').replace(/["'״׳`.,!?;:()\[\]–—־-]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+function special(q,t0){const it=q.raw;let done=false,submit;
+  const end=(ok,given,extra)=>{done=true;$('#sub').remove();settle(q,ok,given,t0,extra)};
+  const sub='<div class="row"><button class="btn lamp" id="sub">לבדיקה</button></div>';
+  if(q.t==='match'){const shared=!!it.opts,opts=shared?it.opts:shuffle(it.items.map(x=>x[1])),rows=shuffle(it.items),sel=rows.map(()=>null);let act=0;
+    shell(q,`<p class="mut" style="margin:6px 0 0">בחרו שורה ואז את ההתאמה שלה.</p><div id="mm"></div><div class="chips" id="cp"></div>${sub}`);
+    const draw=()=>{$('#mm').innerHTML=rows.map(([l],i)=>`<div class="mrow"><div class="ml">${fx(l)}</div><button class="ms ${i===act?'act':''} ${sel[i]!=null?'has':''}" data-i="${i}">${sel[i]!=null?fx(opts[sel[i]]):'?'}</button></div>`).join('');
+      $('#cp').innerHTML=opts.map((o,i)=>`<button class="chip2" data-i="${i}" ${!shared&&sel.includes(i)?'disabled':''}>${fx(o)}</button>`).join('');
+      $$('.ms').forEach(b=>b.onclick=()=>{act=+b.dataset.i;sel[act]=null;draw()});
+      $$('.chip2').forEach(b=>b.onclick=()=>{if(act<0)return;sel[act]=+b.dataset.i;SFX.click();act=sel.indexOf(null);draw()})};draw();
+    submit=()=>{if(sel.includes(null)){toast('צריך להתאים את כל השורות');return}let ok=true;$('#cp').remove();
+      $$('.ms').forEach((b,i)=>{b.disabled=true;b.classList.remove('act');const g=opts[sel[i]]===rows[i][1];b.classList.add(g?'good':'bad');if(!g){ok=false;b.insertAdjacentHTML('beforeend',`<span class="fix">נכון: ${fx(rows[i][1])}</span>`)}});
+      end(ok,rows.map((r,i)=>r[0]+' – '+opts[sel[i]]).join(' · '))}}
+  else if(q.t==='order'){let arr=shuffle(it.items);while(arr.join()===it.items.join())arr=shuffle(arr);shell(q,`<div id="od"></div>${sub}`);
+    const draw=()=>{$('#od').innerHTML=arr.map((x,i)=>`<div class="orow"><b>${i+1}</b><span>${fx(x)}</span><button class="ob" data-d="-1" data-i="${i}" aria-label="למעלה" ${i?'':'disabled'}>▲</button><button class="ob" data-d="1" data-i="${i}" aria-label="למטה" ${i<arr.length-1?'':'disabled'}>▼</button></div>`).join('');
+      $$('.ob').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.d;[arr[i],arr[j]]=[arr[j],arr[i]];SFX.click();draw()})};draw();
+    submit=()=>{const ok=arr.join('|')===it.items.join('|');$$('.orow').forEach((r,i)=>r.classList.add(arr[i]===it.items[i]?'good':'bad'));$$('.ob').forEach(b=>b.disabled=true);end(ok,arr.join(' , '),ok?'':'הסדר הנכון: ')}}
+  else if(q.t==='multi'){const all=shuffle([...it.yes.map(t=>({t,ok:true})),...it.no.map(t=>({t,ok:false}))]),sel=new Set(),ar=all.every(x=>arOnly.test(x.t));
+    shell(q,`<div class="opts two">${all.map((x,i)=>`<button class="clue ${ar?'aro':''}" data-i="${i}"><span class="box"></span><span>${fx(x.t)}</span></button>`).join('')}</div>${sub}`);
+    $$('.clue').forEach((b,i)=>b.onclick=()=>{if(done)return;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on',sel.has(i));b.querySelector('.box').textContent=sel.has(i)?'✓':'';SFX.click()});
+    submit=()=>{if(!sel.size){toast('צריך לסמן לפחות אחת');return}let ok=true;$$('.clue').forEach((b,i)=>{const x=all[i];if(sel.has(i)&&x.ok)b.classList.add('good');else if(sel.has(i)){b.classList.add('bad');ok=false}else if(x.ok){b.classList.add('miss');ok=false}});
+      end(ok,[...sel].map(i=>all[i].t).join(' , '),ok?'':'במסגרת מקווקוות: תשובות נכונות שפספסת. ')}}
+  else if(q.t==='join'){const tiles=shuffle([...it.word,...it.extra]),use=[];
+    shell(q,`<div class="wline" id="wl" lang="ar" dir="rtl"></div><div class="tiles">${tiles.map((c,i)=>`<button class="tile" data-i="${i}">${c}</button>`).join('')}<button class="tile del" id="dl">מחק</button></div>${sub}`);
+    const word=()=>use.map(i=>tiles[i]).join('');
+    const draw=()=>{const w=word();if(w)$('#wl').textContent=w;else $('#wl').innerHTML='<small>לחצו על האותיות לפי הסדר, והן יתחברו לבד</small>';$$('.tile[data-i]').forEach((b,i)=>b.disabled=use.includes(i))};draw();
+    $$('.tile[data-i]').forEach((b,i)=>b.onclick=()=>{if(done)return;use.push(i);SFX.click();draw()});$('#dl').onclick=()=>{if(done)return;use.pop();draw()};
+    submit=()=>{const w=word();if(!w){toast('עוד לא נבחרו אותיות');return}const ok=w===it.word;$('#wl').classList.add(ok?'good':'bad');$('.tiles').remove();end(ok,w,ok?'':`הכתיבה הנכונה: <b>${fx(it.word)}</b><br>`)}}
+  else if(q.t==='pad'){let v='';const isD=it.a.includes('/');
+    shell(q,`<div class="wline num" id="wl" lang="ar" dir="rtl"></div>${isD?'<p class="mut center" style="margin:6px 0 0">מקלידים יום, לוכסן, חודש, לוכסן, שנה.</p>':''}<div class="tiles pad">${[...'١٢٣٤٥٦٧٨٩٠',...(isD?['/']:[])].map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join('')}<button class="tile del" id="dl">מחק</button></div>${sub}`);
+    const draw=()=>{if(v)$('#wl').textContent=dateAr(v);else $('#wl').innerHTML='<small>הקלידו בספרות הערביות</small>'};draw();
+    $$('.tile[data-c]').forEach(b=>b.onclick=()=>{if(done||v.length>9)return;v+=b.dataset.c;SFX.click();draw()});$('#dl').onclick=()=>{if(done)return;v=v.slice(0,-1);draw()};
+    submit=()=>{if(!v){toast('עוד לא הוקלד מספר');return}const ok=v===it.a;$('#wl').classList.add(ok?'good':'bad');$('.tiles').remove();end(ok,v,ok?'':`כך כותבים: <b>${fx(it.a)}</b><br>`)}}
+  else if(q.t==='type'){shell(q,`<input class="tin" id="tin" autocomplete="off" aria-label="תשובה" placeholder="הקלידו כאן">${sub}`);$('#tin').focus({preventScroll:true});
+    submit=()=>{const v=$('#tin').value;if(!v.trim()){toast('צריך להקליד תשובה');return}const n=normH(v).replace(/ /g,''),ok=it.a.some(a=>{const A=normH(a).replace(/ /g,'');return n===A||n.replace(/^[הובל]/,'')===A});
+      $('#tin').disabled=true;$('#tin').classList.add(ok?'good':'bad');end(ok,v,ok?'':`התשובה: <b>${fx(it.a[0])}</b><br>`)};
+    $('#tin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();submit()}}}
+  else{shell(q,`<textarea class="tin" id="tin" rows="4" aria-label="תשובה" placeholder="כותבים במילים שלך, כמו במבחן"></textarea>${sub}`);
+    submit=()=>{const v=$('#tin').value;if(v.trim().length<12){toast('כתבו לפחות משפט אחד');return}const n=' '+normH(v)+' ',f=it.keys.map(g=>g.k.some(k=>n.includes(normH(k)))),ct=f.filter(Boolean).length;$('#tin').disabled=true;
+      end(ct>=it.need,v,`<div>מצאתי בתשובה ${ct} רעיונות, צריך לפחות ${it.need}:</div>${it.keys.map((g,i)=>`<div>${f[i]?'✔':'·'} ${esc(g.l)}</div>`).join('')}<p style="margin:8px 0"><b>תשובה לדוגמה:</b> ${esc(it.model)}</p>`)}}
+  $('#sub').onclick=()=>{if(!done)submit()};keyHandler=e=>{if(e.key==='Enter'&&!done){e.preventDefault();submit()}}}
+function caseClosed(){const st=C.lost===0?3:C.lost===1?2:1,p=save.cases[C.k],first=!p;if(!p||p.stars<st)save.cases[C.k]={stars:st,at:Date.now()};persist();
+  recBattle({t:Date.now(),k:C.k,res:'win',c:C.c,w:C.w,stars:st,sec:Math.round((Date.now()-C.start)/1000)});stopSong();SFX.stamp();
+  const left=MAIN.filter(c=>!opened(c.k));if(C.cs.final&&!left.length)return finale(0);const nx=left[0]||CK.final;
+  setView(`${C.cs.frag?noteHtml(first?'חלק נוסף של הפתק!':'הפתק'):''}<div class="paper center"><h2 style="margin-top:0">הדלת נפתחה</h2><p style="font-size:28px;margin:0;color:#8a4b00">${stars(C.k)}</p>${C.cs.frag?`<div class="bigar">${C.cs.frag}</div>`:''}
+  <p>${C.w?`${C.w===1?'פנס אחד כבה':C.w+' פנסים כבו'} בדרך. אפשר לחזור בשביל שלושה כוכבים.`:'בלי אף טעות!'}${C.cs.final?` עכשיו חסרים עוד ${left.length} חלקים כדי לקרוא את הפתק.`:''}</p>
+  <div class="row c"><button class="btn" id="n1">${nx.final?'הפתק שלם. לבית של ודאד':'לדלת הבאה: '+esc(nx.name)}</button>${C.k==='dod'||C.k==='bnt'?'<button class="btn lamp" id="n3">לתרגל כתיבה ביד</button>':''}<button class="btn line" id="n2">לסמטה</button></div></div>`);
+  if($('#n3'))$('#n3').onclick=()=>openWrite(C.k==='dod'?0:1);$('#n1').onclick=()=>startCase(nx.k);$('#n2').onclick=goBoard;keyHandler=e=>{if(e.key==='Enter')$('#n1').click()}}
+function caseFailed(){stopSong();recBattle({t:Date.now(),k:C.k,res:'lose',c:C.c,w:C.w});const k=C.k;
+  setView(`${meters()}<div class="paper center"><h2 style="margin-top:0">הפנסים כבו</h2><p>לא נורא. כדאי להציץ רגע בחומר של הדלת הזו ולנסות שוב.</p><div class="row c"><button class="btn lamp" id="r1">לחומר של הנושא</button><button class="btn" id="r2">לנסות שוב</button><button class="btn line" id="r3">לסמטה</button></div></div>`);
+  $('#r1').onclick=()=>openStudy(KS[k]);$('#r2').onclick=()=>startCase(k);$('#r3').onclick=goBoard;keyHandler=e=>{if(e.key==='Enter')$('#r2').click()}}
+
+/* ================= finale: reading the note ================= */
+const FIN=[
+ {q:'מה כתוב בארבע המילים הראשונות?',a:'דוד ביקר בבית של ודאד',w:['ודאד ביקרה בבית של דוד','דוד ביקר אצל הבת של ודאד','אבי ביקר בבית של ודאד'],h:'קוראים מימין. באיזו אות מתחיל השם הראשון, דאל או ואו?'},
+ {q:'באיזו שעה זה קרה?',big:'٧',a:'בשבע',w:['בשמונה','בשש','בשתיים'],h:'הספרה פתוחה למעלה.'},
+ {q:'המילה הזו כתובה ליד הסימן שעל הדלת. מה היא?',big:'يد',a:'יד',w:['בת','אבא','בית'],h:'יא (ים, שתי נקודות מתחת) ואחריה דאל.'},
+ {q:'הסהר הוא רמז לחג: אתמול נגמר צום הרמדאן. איזה חג חוגגים הערב?',a:'עיד אל־פיטר',w:['עיד אל־אדחא','חג הקורבן','הפאתיחה'],h:'מחפשים את חג הפסקת הצום.'},
+ {q:'אז מי דפק בדלת? הצביעו על השם שלו:',a:'داود',w:['وداد','اديب','ابي'],h:'אותן אותיות כמו השם של ודאד, אבל בסדר אחר. מתחיל בדאל.'}];
+function finale(i){const s=FIN[i],opts=shuffle([s.a,...s.w]);if(!i)SFX.gavel();
+  setView(`${noteHtml('הפתק')}<div class="paper"><div class="qt">${esc(s.q)}</div>${s.big?`<div class="bigar">${s.big}</div>`:''}<div class="opts two">${opts.map((o,j)=>`<button class="opt ${arOnly.test(o)?'aro':''}" data-i="${j}"><span class="k">${j+1}</span><span>${fx(o)}</span></button>`).join('')}</div><div id="fb"></div></div>`);
+  let done=false;const ans=j=>{const b=$$('.opt')[j];if(done||!b||b.disabled)return;const fb=$('#fb');if(opts[j]!==s.a){SFX.bad();b.classList.add('bad');b.disabled=true;fb.className='fb no';fb.innerHTML='<b class="h">עוד מבט אחד בפתק</b>'+esc(s.h);return}
+    done=true;b.classList.add('good');$$('.opt').forEach(x=>x.disabled=true);SFX.ok();setTimeout(()=>i<FIN.length-1?finale(i+1):solved(),800)};
+  $$('.opt').forEach((b,j)=>b.onclick=()=>ans(j));keyHandler=e=>{if(/^[1-4]$/.test(e.key))ans(+e.key-1)}}
+function solved(){save.solved=true;persist();playSong('win');keyHandler=null;
+  setView(`<div class="paper center"><h2 style="margin-top:0;font-size:32px">התעלומה נפתרה</h2><div class="bigar long">زار داود بيت وداد</div><p style="font-size:19px"><b>דוד ביקר בבית של ודאד.</b></p>
+  <p>הוא בא בשבע בערב לברך אותה לכבוד עיד אל־פיטר והביא מעמול. אבל ודאד לא הייתה בבית, אז הוא דפק בדלת עם יד מלאה אבקת סוכר, השאיר פתק והלך. הרוח קרעה את השאר.</p>
+  <p><b>${esc(save.name)}, קראת עכשיו משפט שלם בערבית. בהצלחה במבחן!</b></p><div class="row c"><button class="btn" id="ct">לתעודה</button><button class="btn line" id="bb">לסמטה</button></div></div>`);$('#ct').onclick=openCert;$('#bb').onclick=goBoard}
+
+/* ================= study sheet ================= */
+const A=s=>`<span class="A" lang="ar">${s}</span>`,H=s=>`<span class="h1">${s}</span>`;
+const sayB=w=>arVoice?`<button class="say" data-say="${w}" aria-label="להשמיע">🔊</button>`:'';
+function studyHtml(){return [
+['s0','כללי הכתב',`<ul><li>בערבית יש <b>28 אותיות</b>.</li><li>לאותיות יש צורות שונות: <b>תחילית, אמצעית וסופית</b>.</li><li>האותיות מגיעות בגדלים שונים: שליש שורה, חצי שורה, שורה, ולפעמים גם מתחת לשורה.</li><li>לפעמים כל מה שמבדיל בין אותיות הוא <b>נקודות</b> או סימן כלשהו: ${fx('د / ذ')} , ${fx('ر / ز')}</li><li>רוב האותיות מתחברות לאות שאחריהן, <b>חוץ משש</b> אותיות דוד׳ ארז.</li></ul>`],
+['s1','אותיות דוד׳ ארז',`<p>שש אותיות שלא מתחברות לאות <b>שאחריהן</b>. הן מתחברות רק לאות <b>שלפניהן</b>.</p><div class="g g3">${DOD.map(d=>`<div class="cell">${A(d[0])}<b>${H(d[1])}</b>${H(d[2])}</div>`).join('')}</div>`],
+['s2','אותיות בנת״י',`<p>גובה שליש שורה, ומתחברות משני הצדדים. זוכרים את הנקודות לפי מילות הרמז:</p><div class="g g3">${BNT.map(d=>`<div class="cell">${A(d[0]+J)}<b>${H(d[1]+': '+d[2])}</b>${H(d[3])}</div>`).join('')}</div>
+ <table class="ft" style="margin-top:12px"><tr><th>האות</th><th>תחילת מילה</th><th>אמצע מילה</th><th>סוף, מחוברת</th><th>סוף, עצמאית</th></tr>${BNT.map(([c,n])=>`<tr><td><b>${H(n)}</b></td><td class="A">${c+J}</td><td class="A">${J+c+J}</td><td class="A">${J+c}</td><td class="A">${c}</td></tr>`).join('')}</table><p class="mut">בכתב יד אפשר לכתוב קו קטן במקום שתי הנקודות של תא ויא. נון ויא סופיות יורדות מתחת לשורה.</p>`],
+['s3','סימני הניקוד',`<div class="g g3">${VOW.map(v=>`<div class="cell">${A(v[0])}<b>${H(v[1])}</b>${H('כמו '+v[2]+', '+v[3])}<br><span class="mut">${v[4]}</span></div>`).join('')}</div>`],
+['s4','מספרים',`<div class="g g3" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">${NUM.map(n=>`<div class="cell">${A(n[0])}<b>${H(n[2])}</b>${H(n[1])}</div>`).join('')}</div><p>בתוך מספר כותבים משמאל לימין כמו בעברית: <bdi dir="ltr">26</bdi> = ${fx('٢٦')}. בתאריך היום מימין והשנה משמאל: <bdi dir="ltr">16/9/26</bdi> = ${fx('١٦/٩/٢٦')}</p>`],
+['s5','אוצר מילים',`<div class="g g2">${VOC.map(v=>`<div class="cell">${A(v[0])}${sayB(v[0])}<b>${H(v[2])}</b><span class="mut">${H(v[1])}</span></div>`).join('')}</div><p>הזוגות המבלבלים: ${fx('بنت')} בת, ${fx('بيت')} בית. ${fx('داود')} דוד, ${fx('وداد')} ודאד. י בסוף = שלי: ${fx('اب')} אבא, ${fx('ابي')} אבי.</p>`],
+['s6','חמשת עמודי האסלאם',PIL.map(p=>`<div class="pil"><b class="p">${p[0]}</b> · <b>${H(p[1])}</b><ul>${p[2].map(x=>`<li>${H(x)}</li>`).join('')}</ul></div>`).join('')]]}
+let quizOn=false;
+function openStudy(at){SFX.page();const S=studyHtml();
+  $('#ov').innerHTML=`<div class="in"><div class="paper st ${quizOn?'quiz':''}" id="sp"><div class="ohead"><h2>כל החומר למבחן</h2><button class="btn lamp" id="qz">${quizOn?'להציג הכול':'להסתיר ולבחון את עצמי'}</button><button class="btn line" id="cl">סגירה</button></div><div class="jump">${S.map(s=>`<button data-j="${s[0]}">${s[1]}</button>`).join('')}</div>${S.map(s=>`<section id="${s[0]}" style="scroll-margin-top:90px"><h3>${s[1]}</h3>${s[2]}</section>`).join('')}</div></div>`;
+  const ov=$('#ov');ov.classList.add('on');ov.scrollTop=0;if(typeof at==='string')$('#'+at).scrollIntoView();
+  const hide=()=>$$('#sp .h1').forEach(h=>h.classList.toggle('hid',quizOn));hide();$$('#sp .h1').forEach(h=>h.onclick=()=>h.classList.remove('hid'));
+  $$('.jump button').forEach(b=>b.onclick=()=>$('#'+b.dataset.j).scrollIntoView({behavior:'smooth'}));$$('.say').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  $('#qz').onclick=()=>{quizOn=!quizOn;$('#sp').classList.toggle('quiz',quizOn);$('#qz').textContent=quizOn?'להציג הכול':'להסתיר ולבחון את עצמי';hide();if(quizOn)toast('לחיצה על כתם חושפת את התשובה')};$('#cl').onclick=closeOv}
+function closeOv(){$('#ov').classList.remove('on')}
+function openNotebook(){SFX.page();const ms=save.miss||{};const ent=id=>{const q=qById(id);return q?`<div class="ent"><b>${fx(q.q)}</b> ${q.big?fx(q.big):''}<br><span class="a">${fx(q.ansText)}</span><br><span class="mut">${fx(q.e)}</span></div>`:''};const mi=Object.keys(ms);
+  $('#ov').innerHTML=`<div class="in"><div class="paper st"><div class="ohead"><h2>הפנקס שלי</h2><button class="btn line" id="cl">סגירה</button></div>${mi.length?`<h3>טעויות שכדאי לחזור עליהן</h3>${mi.map(ent).join('')}`:''}${MAIN.map(c=>{const ids=(save.nb[c.k]||[]).filter(i=>!ms[i]);return ids.length?`<h3>${esc(c.name)}</h3>${ids.map(ent).join('')}`:''}).join('')||(mi.length?'':'<p>כאן יופיעו כל השאלות שכבר ענית עליהן, עם ההסברים.</p>')}</div></div>`;
+  $('#ov').classList.add('on');$('#ov').scrollTop=0;$('#cl').onclick=closeOv}
+
+/* ================= writing workshop: tracing with a shape check ================= */
+const WR=[['דוד׳ ארז',DOD.map(d=>[d[0],d[1]])],['בנת״י',BNT.flatMap(d=>[[d[0]+J,d[1]+', תחילת מילה'],[J+d[0]+J,d[1]+', אמצע מילה'],[J+d[0],d[1]+', סוף מילה מחוברת'],[d[0],d[1]+', עצמאית']])],['מספרים',NUM.slice(0,10).map(n=>[n[0],n[1]+' ('+n[2]+')'])],['מילים',VOC.map(v=>[v[0],v[1]+': '+v[2]])]];
+const WW=640,WH=330,BL=205;let W={g:0,i:0,mem:false,strokes:[],show:false};
+async function openWrite(g){SFX.page();if(typeof g==='number')W.g=g;W.i=0;
+  $('#ov').innerHTML=`<div class="in"><div class="paper st"><div class="ohead"><h2>סדנת כתיבה</h2><button class="btn line" id="cl">סגירה</button></div><div class="jump" id="wg"></div><div class="picks" id="wp"></div><p id="wn" style="font-size:20px;font-weight:700;text-align:center;margin:12px 0 0"></p><canvas id="wc" width="${WW}" height="${WH}"></canvas><div id="wf" class="center" style="min-height:32px;font-weight:700;margin-top:8px"></div>
+  <div class="row c"><button class="btn lamp" id="w1">לבדיקה</button><button class="btn line" id="w2">לנקות</button><button class="btn line" id="w3"></button><button class="btn" id="w4">הבא</button></div><p class="mut center">עוברים על הצורה האפורה עם העכבר או האצבע. הקו הכחול הוא השורה. לא לשכוח נקודות!</p></div></div>`;
+  $('#ov').classList.add('on');$('#ov').scrollTop=0;$('#cl').onclick=closeOv;try{await document.fonts.load('700 100px "Noto Naskh Arabic"','ب')}catch(e){}
+  if(!$('#wc'))return;const c=$('#wc');let cur=null;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*WW/r.width,(e.clientY-r.top)*WH/r.height]};
+  c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];W.strokes.push(cur);wDraw()};c.onpointermove=e=>{if(cur){cur.push(pt(e));wDraw()}};c.onpointerup=c.onpointercancel=()=>{cur=null};
+  $('#w1').onclick=wCheck;$('#w2').onclick=()=>wGo(W.i);$('#w3').onclick=()=>{W.mem=!W.mem;wGo(W.i)};$('#w4').onclick=()=>wGo((W.i+1)%WR[W.g][1].length);wGo(0)}
+function wGo(i){W.i=i;W.strokes=[];W.show=false;save.wr=save.wr||{};const L=WR[W.g][1];
+  $('#wg').innerHTML=WR.map((w,j)=>`<button data-j="${j}" style="${j===W.g?'background:var(--ink);color:#fff':''}">${w[0]}</button>`).join('');$$('#wg button').forEach(b=>b.onclick=()=>{W.g=+b.dataset.j;wGo(0)});
+  $('#wp').innerHTML=L.map((x,j)=>`<button data-j="${j}" class="${j===i?'on':''} ${save.wr[x[0]]?'dn':''}">${x[0]}</button>`).join('');$$('#wp button').forEach(b=>b.onclick=()=>wGo(+b.dataset.j));
+  $('#wp').style.visibility=W.mem?'hidden':'';$('#wn').textContent=L[i][1];$('#wf').textContent='';$('#w1').textContent=W.mem?'להראות את הנכון':'לבדיקה';$('#w3').textContent=W.mem?'לכתוב על הדוגמה':'לכתוב מהזיכרון';wDraw()}
+function glyph(x,mode,lw){const t=WR[W.g][1][W.i][0];x.save();x.direction='rtl';x.textAlign='center';let fs=190;x.font=`700 ${fs}px "Noto Naskh Arabic"`;const m=x.measureText(t).width;if(m>520){fs=Math.floor(fs*520/m);x.font=`700 ${fs}px "Noto Naskh Arabic"`}
+  if(mode==='fat'){x.lineWidth=lw;x.lineJoin='round';x.strokeText(t,WW/2,BL)}x.fillText(t,WW/2,BL);x.restore()}
+function strokes(x,lw){x.lineWidth=lw;x.lineCap=x.lineJoin='round';W.strokes.forEach(s=>{x.beginPath();x.moveTo(...s[0]);s.forEach(p=>x.lineTo(...p));if(s.length===1)x.lineTo(s[0][0]+.1,s[0][1]);x.stroke()})}
+function wDraw(){const c=$('#wc');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,WW,WH);x.fillStyle='#1f63b5';x.fillRect(20,BL,WW-40,2);
+  if(!W.mem||W.show){x.fillStyle=W.show?'#8fcfc9':'#d5cbb2';glyph(x)}x.strokeStyle='#12313a';strokes(x,11)}
+function mask(f){const c=document.createElement('canvas');c.width=WW;c.height=WH;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=x.strokeStyle='#000';f(x);const d=x.getImageData(0,0,WW,WH).data,m=new Uint8Array(WW*WH);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]>100?1:0;return m}
+/* כל חלק של האות (גוף, כל נקודה) נבדק בנפרד, ולכן נקודה חסרה מתגלה */
+function wScore(){const G=mask(x=>glyph(x)),Gf=mask(x=>glyph(x,'fat',34)),S=mask(x=>strokes(x,11)),Sf=mask(x=>strokes(x,30));
+  const lab=new Uint8Array(WW*WH),parts=[];for(let i=0;i<G.length;i++)if(G[i]&&!lab[i]){let n=0,h=0;const st=[i];lab[i]=1;while(st.length){const p=st.pop();n++;if(Sf[p])h++;const px=p%WW;for(const q of[p-WW,p+WW,px?p-1:-1,px<WW-1?p+1:-1])if(q>=0&&q<G.length&&G[q]&&!lab[q]){lab[q]=1;st.push(q)}}if(n>60)parts.push([n,h/n])}
+  let s=0,inn=0;for(let i=0;i<S.length;i++)if(S[i]){s++;if(Gf[i])inn++}const mx=Math.max(...parts.map(p=>p[0]));
+  return{body:Math.min(...parts.filter(p=>p[0]>mx*.3).map(p=>p[1])),dots:parts.filter(p=>p[0]<=mx*.3).filter(p=>p[1]<.5).length,prec:s?inn/s:0,s}}
+function wCheck(){const f=$('#wf');if(!W.strokes.length&&!W.mem){toast('קודם כותבים');return}
+  if(W.mem){W.show=true;wDraw();f.style.color='';f.textContent='השוו: הצורה, הנקודות והמקום ביחס לשורה.';return}
+  const r=wScore(),ok=r.body>=.72&&!r.dots&&r.prec>=.72;f.style.color=ok?'var(--green)':'var(--red)';
+  f.textContent=ok?'יפה, כתיבה נכונה!':r.body<.72?'עוד לא כיסית את כל הצורה.':r.dots?'הצורה טובה, אבל חסרות נקודות!':'הקו יצא מהצורה. לנקות ולנסות שוב.';if(ok){SFX.ok();save.wr[WR[W.g][1][W.i][0]]=1;persist();$$('#wp button')[W.i].classList.add('dn')}else SFX.click()}
+
+/* ================= certificate ================= */
+async function drawCert(){try{await Promise.all([document.fonts.load('700 40px "Noto Naskh Arabic"','ب'),document.fonts.load('40px "Suez One"','א'),document.fonts.load('500 20px Rubik','א')])}catch(e){}
+  const w=1200,h=820,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#0b3f4a';x.fillRect(0,0,w,h);
+  for(let i=0;i<w;i+=40)for(const y of[0,h-40]){x.fillStyle='#fff';x.fillRect(i,y,40,40);x.fillStyle=(i/40)%2?'#1b8f88':'#1f63b5';x.beginPath();x.moveTo(i+20,y+2);x.lineTo(i+38,y+20);x.lineTo(i+20,y+38);x.lineTo(i+2,y+20);x.fill()}
+  x.fillStyle='#fffdf5';x.fillRect(50,70,w-100,h-140);x.textAlign='center';x.direction='rtl';const T=(t,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(t,w/2,y)};
+  T('תעודת בלש דובר ערבית',160,'58px "Suez One"','#12313a');T('מוענקת ל',215,'500 25px Rubik','#4c666c');T(save.name||'',295,'72px "Suez One"','#c2334d');
+  T('על פתיחת כל הדלתות בסמטה ועל קריאת הפתק:',350,'500 25px Rubik','#12313a');T('زار داود بيت وداد',440,'700 66px "Noto Naskh Arabic"','#1f63b5');
+  x.font='500 23px Rubik';MAIN.forEach((m,i)=>{const col=i%2,y=515+Math.floor(i/2)*42,rx=i===6?w/2+190:col?w/2-40:w-130;x.textAlign='right';x.fillStyle='#12313a';x.fillText(m.name,rx,y);x.textAlign='left';x.fillStyle='#a86400';x.fillText(stars(m.k),rx-380,y)});
+  x.textAlign='center';T(new Date().toLocaleDateString('he-IL'),718,'500 19px Rubik','#4c666c');return c}
+async function openCert(){SFX.page();$('#ov').innerHTML=`<div class="in" id="cert"><img id="ci" alt="תעודת בלש דובר ערבית"><div class="row c"><button class="btn" id="dl" hidden>הורדת התעודה</button><button class="btn line" id="cl">סגירה</button></div><p class="center">אפשר גם ללחוץ לחיצה ארוכה, או קליק ימני, ולשמור את התמונה.</p></div>`;
+  $('#ov').classList.add('on');$('#cl').onclick=()=>{closeOv();goBoard()};const c=await drawCert(),u=c.toDataURL('image/png');$('#ci').src=u;const fn='arabic-certificate.png';
+  let dl=null;if(window.claude&&window.claude.use)try{dl=await window.claude.use('downloads')}catch(e){}const b=$('#dl');if(!b)return;
+  if(dl){b.hidden=false;b.onclick=()=>c.toBlob(async bl=>{try{await dl.save({filename:fn,data:bl})}catch(e){toast('ההורדה לא הושלמה')}})}
+  else if(!(window.claude&&window.claude.use)){b.hidden=false;b.onclick=()=>{const a=document.createElement('a');a.href=u;a.download=fn;a.click()}}}
+let pAll={sessions:[],src:'local'},pPlayer='';
+const pname=s=>(String(s.player||'').trim()||'ללא שם');
+const tname=k=>(CK[k]||{}).name?(CK[k].name+' – '+CK[k].sub):k;
+const fmtD=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
+const fmtDT=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const pctCol=p=>p>=80?'#36c36b':p>=60?'#e0b030':'#e05050';
+async function openParent(){$('#parent').classList.add('on');renderParent(Object.values(log.sessions),'local');
+  if(backend==='firebase'){const u=fbAuth.currentUser;if(!u||u.isAnonymous){renderParent(Object.values(log.sessions),'login');return}}
+  if(db){renderParent(Object.values(log.sessions),'loading');try{const snap=await db.collection('sessions').orderBy('last','desc').limit(600).get();const m={};Object.values(log.sessions).forEach(s=>m[s.id]=s);
+    snap.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.game==='arabic'){if(!m[v.id]||(v.answers||[]).length>(m[v.id].answers||[]).length)m[v.id]=v}});renderParent(Object.values(m),'cloud')}
+    catch(e){renderParent(Object.values(log.sessions),e&&e.code==='permission-denied'?'denied':'error')}}}
+function closeParent(){$('#parent').classList.remove('on');if(location.hash==='#parents'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}}
+addEventListener('hashchange',()=>{if(location.hash==='#parents')openParent()});
+function renderParent(sessions,src){pAll={sessions,src};
+  const allS=sessions.filter(s=>s&&Array.isArray(s.answers)&&s.game==='arabic').sort((a,b)=>b.start-a.start);
+  const PL={};allS.forEach(s=>{const n=pname(s);const p=PL[n]||(PL[n]={name:n,n:0,c:0,last:0,ms:0,wins:new Set(),per:{}});s.answers.forEach(a=>{p.n++;if(a.ok)p.c++;const t=p.per[a.k]||(p.per[a.k]={n:0,c:0});t.n++;if(a.ok)t.c++});p.last=Math.max(p.last,s.last||s.start);p.ms+=Math.min(3*3600e3,Math.max(0,(s.last||s.start)-s.start));(s.battles||[]).forEach(b=>{if(b.res==='win')p.wins.add(b.k)})});
+  const players=Object.values(PL).sort((a,b)=>b.last-a.last);if(pPlayer&&!PL[pPlayer])pPlayer='';
+  const ss=pPlayer?allS.filter(s=>pname(s)===pPlayer):allS;const ans=[];ss.forEach(s=>s.answers.forEach(a=>ans.push({...a,player:pname(s)})));ans.sort((a,b)=>a.t-b.t);
+  const total=ans.length,corr=ans.filter(a=>a.ok).length,pc=total?Math.round(corr/total*100):0;const mins=Math.round(ss.reduce((m,s)=>m+Math.min(3*3600e3,Math.max(0,(s.last||s.start)-s.start)),0)/60000);
+  const per={};MAIN.forEach(c=>per[c.k]={n:0,c:0,last:0});ans.forEach(a=>{const p=per[a.k];if(!p)return;p.n++;if(a.ok)p.c++;p.last=Math.max(p.last,a.t)});
+  const weak=MAIN.filter(c=>per[c.k].n>=4&&per[c.k].c/per[c.k].n<0.7).map(c=>c.sub);const none=MAIN.filter(c=>!per[c.k].n).map(c=>c.sub);
+  const mistakes=ans.filter(a=>!a.ok).slice(-30).reverse();
+  const who=backend==='firebase'&&fbAuth&&fbAuth.currentUser&&!fbAuth.currentUser.isAnonymous?esc(fbAuth.currentUser.email):'';
+  const chip={login:'<span class="chip">💾 מוצגים רק נתוני המכשיר הזה</span> <button class="pbtn" id="pLogin">🔐 התחברות עם Google כדי לראות את כל התלמידים</button>',denied:`<span class="chip">⛔ החשבון ${who} לא מורשה</span> <button class="pbtn" id="pLogout">התנתקות</button>`,cloud:`<span class="chip ok">☁️ מסונכרן – נתונים מכל המכשירים</span>${who?` <span class="chip">מחובר: ${who}</span> <button class="pbtn" id="pLogout">התנתקות</button>`:''}`,loading:'<span class="chip">טוען…</span>',local:'<span class="chip">💾 נתונים מהמכשיר הזה</span>',error:'<span class="chip">לא הצלחתי לקרוא מהענן</span>'}[src]||'';
+  $('#pw').innerHTML=`<div class="ptop"><h1>👪 לוח מעקב: ערבית</h1><span class="sp"></span><button class="pbtn" id="pRefresh">רענן</button><button class="pbtn" id="pClose">חזרה למשחק ✕</button></div><div>${chip}</div>
+  <h2>תלמידים (${players.length})</h2>${players.length?`<table class="pt"><tr><th>שם</th><th>שאלות</th><th>הצלחה</th><th>דקות</th><th>דלתות שנפתחו</th><th>תרגול אחרון</th><th></th></tr>${players.map(p=>{const q=p.n?Math.round(p.c/p.n*100):0;return `<tr><td><b>${esc(p.name)}</b></td><td>${p.n}</td><td>${p.n?`<b style="color:${pctCol(q)}">${q}%</b>`:'—'}</td><td>${Math.round(p.ms/60000)}</td><td>${p.wins.size} / ${CASES.length}</td><td class="muted">${fmtD(p.last)}</td><td><button class="pbtn pick" data-p="${esc(p.name)}">${p.name===pPlayer?'מוצג ✓':'הצג'}</button></td></tr>`}).join('')}</table>`:'<div class="muted">עוד אף אחד לא שיחק.</div>'}
+  <div class="pview"><span>מציג נתונים של:</span><select id="pSel"><option value="">כל התלמידים</option>${players.map(p=>`<option value="${esc(p.name)}" ${p.name===pPlayer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="cards"><div class="card"><b>${total}</b><span>שאלות שנענו</span></div><div class="card"><b style="color:${total?pctCol(pc):'#fff'}">${total?pc+'%':'—'}</b><span>תשובות נכונות</span></div><div class="card"><b>${mins}</b><span>דקות תרגול</span></div></div>
+  <div class="rec">${total?`${weak.length?`<div>🔴 <b>כדאי לחזק:</b> ${weak.join(', ')}</div>`:''}${none.length?`<div>⚪ <b>עוד לא תורגל:</b> ${none.join(', ')}</div>`:''}${!weak.length&&!none.length?'<div>👏 כל הנושאים תורגלו ואין נושא חלש במיוחד.</div>':''}`:'<div>עוד אין נתונים.</div>'}</div>
+  <h2>לפי נושא</h2><table class="pt"><tr><th>נושא</th><th>שאלות</th><th>נכונות</th><th style="width:34%">הצלחה</th><th>אחרון</th></tr>${MAIN.map(c=>{const p=per[c.k];const q=p.n?Math.round(p.c/p.n*100):0;return `<tr><td><b>${esc(c.sub)}</b></td><td>${p.n}</td><td>${p.c}</td><td>${p.n?`<div style="display:flex;align-items:center;gap:8px"><div class="pbar" style="flex:1"><i style="width:${q}%;background:${pctCol(q)}"></i></div><b style="color:${pctCol(q)}">${q}%</b></div>`:'<span class="muted">—</span>'}</td><td class="muted">${p.last?fmtD(p.last):'—'}</td></tr>`}).join('')}</table>
+  <h2>טעויות אחרונות</h2>${mistakes.length?`<table class="pt mist"><tr><th>מתי</th><th>שחקן</th><th>נושא</th><th>ענה</th><th>נכון</th></tr>${mistakes.map(a=>`<tr><td class="muted">${fmtDT(a.t)}</td><td><b>${esc(a.player)}</b></td><td>${esc((CK[a.k]||{}).sub||a.k)}<br><span class="muted">${fx(a.q)}</span></td><td>${fx(a.a)}</td><td>${fx(a.c)}</td></tr>`).join('')}</table>`:'<div class="muted">אין טעויות להצגה.</div>'}`;
+  $('#pClose').onclick=closeParent;$('#pRefresh').onclick=openParent;$('#pSel').onchange=e=>{pPlayer=e.target.value;renderParent(pAll.sessions,pAll.src)};
+  $$('.pick').forEach(b=>b.onclick=()=>{pPlayer=b.dataset.p===pPlayer?'':b.dataset.p;renderParent(pAll.sessions,pAll.src)});
+  if($('#pLogin'))$('#pLogin').onclick=async()=>{try{await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());openParent()}catch(e){alert0('ההתחברות לא הצליחה')}};
+  if($('#pLogout'))$('#pLogout').onclick=async()=>{try{await fbAuth.signOut();await fbAuth.signInAnonymously()}catch(e){}openParent()};
+}
+function alert0(m){toast(m)}
+
+/* boot */
+renderTop();goTitle();if(location.hash==="#parents")openParent();
+</script>
+</body>
+</html>
